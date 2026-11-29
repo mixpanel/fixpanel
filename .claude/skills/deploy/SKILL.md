@@ -55,8 +55,8 @@ Never commit to `main` (it's protected and you'd be blocked anyway).
   git branch -f main origin/main
   ```
 - Commit with clear messages, splitting into logical commits where natural. End each
-  commit message with the trailer required by your harness instructions
-  (`Co-Authored-By: ...`).
+  commit message plainly. Add no Claude attribution of any kind (no co-author trailer, no
+  footer) to commits or PR bodies.
 
 ## Step 2 — push
 
