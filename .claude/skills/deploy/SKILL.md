@@ -1,16 +1,18 @@
 ---
-name: ship
+name: deploy
 description: >-
   FixPanel's "ship it" pipeline: move work onto a branch, push to origin
   (mixpanel/fixpanel), open a PR, wait for the required CI checks, squash-merge,
   wait for the GitHub Pages deploy, delete the branch, and return local to main
-  updated. Use this WHENEVER the user says "ship it", "/ship", "ship this", "land
+  updated. Use this WHENEVER the user says "ship it", "/deploy", "ship this", "land
   it", or asks to get finished work merged and deployed in this repo — even if they
   don't spell out each step. Drives the whole flow with `git` + `gh` and stops
   loudly if a required check or the deploy fails.
 ---
 
-# Ship (FixPanel)
+# Deploy (FixPanel)
+
+This skill was `/ship` until 2026-11-28. Claude Code has a built-in `/ship`, and a built-in command shadows a project skill of the same name, so this flow never loaded. Do not rename it back.
 
 Get reviewed work all the way to deployed `main`, then leave the local checkout
 clean on the latest `main`. This is the closing ritual once the user is happy with
