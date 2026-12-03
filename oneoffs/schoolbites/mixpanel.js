@@ -56,7 +56,7 @@ mixpanel.init(MIXPANEL_TOKEN, {
 			"color: #22C55E; font-weight: bold;"
 		);
 		console.log(
-			"%cProject: %chttps://mixpanel.com/project/3858723",
+			"%cProject: %chttps://mixpanel.com/project/4087418",
 			"color: #6B7280;",
 			"color: #3B82F6;"
 		);
