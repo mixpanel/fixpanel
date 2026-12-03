@@ -1,7 +1,8 @@
 /**
  * SchoolBites - Mixpanel Integration
- * School canteen ordering app (simulated React Native app). Parent registration
- * and ordering flows, two experiments, session replay with console recording.
+ * School canteen ordering app (simulated React Native app). Ordering flow,
+ * one experiment, session replay with console recording. Autocapture is off:
+ * only the custom events below are sent.
  */
 
 mixpanel.init(MIXPANEL_TOKEN, {
@@ -9,20 +10,15 @@ mixpanel.init(MIXPANEL_TOKEN, {
 	debug: true,
 	ignore_dnt: true,
 
-	// Autocapture configuration
-	autocapture: {
-		pageview: "full-url",
-		click: true,
-		input: true,
-		scroll: true,
-		submit: true,
-		capture_text_content: true,
-	},
+	// No automatic events (page views, clicks, inputs, scrolls, submits,
+	// rage/dead clicks, page leaves): only the tracked events below are sent.
+	autocapture: false,
+	track_pageview: false,
 
 	// Session replay (console output is captured too, as in the dunkin one-off)
 	record_console: true,
 	record_sessions_percent: 100,
-	record_heatmap_data: true,
+	record_heatmap_data: false, // true would send $mp_click events during replay
 	record_inline_images: true,
 	record_collect_fonts: true,
 	record_mask_text_selector: "nope",
@@ -149,7 +145,7 @@ function trackEvent(eventName, properties) {
 // STICKY DEMO STATE (per visitor, cleared by RESET)
 // ============================================================
 
-var SB_KEYS = ["sb_hero_variant", "sb_addon_variant", "sb_school_type", "sb_parent"];
+var SB_KEYS = ["sb_addon_variant", "sb_parent"];
 
 function readStore(key) {
 	try {
@@ -209,14 +205,8 @@ function registerSuperProperties(mp) {
 // EXPERIMENTS
 // ============================================================
 
-var HERO_EXPERIMENT = "Mobile Landing Page Hero";
-var HERO_VARIANTS = ["Control", "Streamlined Hero A", "Video Demo Hero B"];
 var ADDON_EXPERIMENT = "Add-On Menu Format";
 var ADDON_VARIANTS = ["Control", "Visual Tiled", "Standard"];
-
-function getHeroVariant() {
-	return stickyVariant("sb_hero_variant", HERO_VARIANTS);
-}
 
 function getAddonVariant() {
 	return stickyVariant("sb_addon_variant", ADDON_VARIANTS);
@@ -234,31 +224,10 @@ function trackExperimentStarted(experimentName, variantName) {
 // Called from script.js. Names and values follow the requester's taxonomy.
 // ============================================================
 
-// --- Flow 1: Registration ---
-
-function trackLandingPageViewed(schoolAssociation) {
-	trackEvent("Landing Page Viewed", {
-		page_type: "mobile_hero",
-		school_association: schoolAssociation,
-	});
-}
-
-function startRegistrationTimer() {
-	// $duration on "Parent Registered" = time from opening the sign-up screen
-	onMixpanelReady(function () {
-		mixpanel.time_event("Parent Registered");
-	});
-}
-
-function trackParentRegistered(signupMethod) {
-	trackEvent("Parent Registered", {
-		signup_method: signupMethod,
-		registration_channel: "mobile_web",
-	});
-}
+// --- Login ---
 
 /**
- * Identify the new parent and set their profile. Sticky profile values are
+ * Identify the parent and set their profile. Sticky profile values are
  * also registered as super properties so they ride along on later events.
  */
 function identifyParent(parentId, profile) {
@@ -274,42 +243,14 @@ function identifyParent(parentId, profile) {
 	});
 }
 
-function updateParentProfile(props) {
-	onMixpanelReady(function () {
-		mixpanel.people.set(props);
-		if (props.family_profile) mixpanel.register({ family_profile: props.family_profile });
-	});
-}
-
-function trackStudentProfileAdded(yearLevel, hasDietaryFlag, studentToken) {
-	trackEvent("Student Profile Added", {
-		year_level: yearLevel,
-		has_dietary_flag: hasDietaryFlag,
-		student_reference_token: studentToken,
-	});
-}
-
-function trackAppStoreLinkClicked(targetStore) {
-	trackEvent("App Store Link Clicked", {
-		target_store: targetStore,
-		source_screen: "registration_success",
-	});
-}
-
-// --- Flow 2: Ordering ---
-
-function identifyReturningParent(parentId) {
-	onMixpanelReady(function () {
-		mixpanel.identify(parentId);
-	});
-}
-
 function trackParentLoggedIn(loginType, isFirstSession) {
 	trackEvent("Parent Logged In", {
 		login_type: loginType,
 		is_first_session: isFirstSession,
 	});
 }
+
+// --- Ordering ---
 
 function startOrderTimer() {
 	// $duration on "Order Submitted" = time from first menu view to placing the order

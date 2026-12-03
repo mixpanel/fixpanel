@@ -1,6 +1,6 @@
 /**
  * SchoolBites - App Logic
- * Screen navigation, registration flow, ordering flow.
+ * Screen navigation, login, ordering flow.
  * Tracking calls live in mixpanel.js.
  */
 
@@ -73,7 +73,6 @@
 
 	var DATE_LABEL = { today_same_day: "Today", tomorrow_next_day: "Tomorrow", advance_weekly: "This week" };
 	var SESSION_LABEL = { recess_snack: "Recess", lunch_main: "Lunch", after_school_care: "After school" };
-	var YEAR_LABEL = { prep_kindy: "Prep / Kindy", years_1_to_3: "Years 1–3", years_4_to_6: "Years 4–6", years_7_to_12: "Years 7–12" };
 
 	function supplierFor(serviceDate, mealSession) {
 		if (mealSession === "after_school_care") return "external_caterer";
@@ -86,12 +85,7 @@
 	// ========================================
 
 	var state = {
-		heroVariant: getHeroVariant(),
-		schoolType: readStore("sb_school_type") || "primary_school",
-		signupPayment: "flexi_wallet",
 		parent: loadParent(),
-		justRegistered: false,
-		yearLevel: "years_1_to_3",
 		activeKid: 0,
 		serviceDate: "today_same_day",
 		mealSession: "lunch_main",
@@ -106,7 +100,8 @@
 	function loadParent() {
 		try {
 			var raw = readStore("sb_parent");
-			return raw ? JSON.parse(raw) : null;
+			var p = raw ? JSON.parse(raw) : null;
+			return p && p.id && p.profile && p.kids && p.kids.length ? p : null;
 		} catch (e) {
 			return null;
 		}
@@ -170,7 +165,7 @@
 	// NAVIGATION
 	// ========================================
 
-	var currentScreen = "screen-landing";
+	var currentScreen = "screen-login";
 	var screenHistory = [];
 
 	function navigateTo(screenId, opts) {
@@ -195,220 +190,37 @@
 	for (var b = 0; b < backs.length; b++) backs[b].addEventListener("click", goBack);
 
 	// ========================================
-	// FLOW 1: LANDING
+	// LOGIN
 	// ========================================
 
-	$("screen-landing").setAttribute("data-hero", state.heroVariant);
-	trackExperimentStarted(HERO_EXPERIMENT, state.heroVariant);
-	trackLandingPageViewed(state.schoolType);
-
-	var schoolChips = $("schoolTypeChips");
-	var savedChip = schoolChips.querySelector('[data-value="' + state.schoolType + '"]');
-	if (savedChip) selectInGroup(schoolChips, savedChip);
-	schoolChips.addEventListener("click", function (e) {
-		var btn = e.target.closest("[data-value]");
-		if (!btn) return;
-		selectInGroup(schoolChips, btn);
-		state.schoolType = btn.getAttribute("data-value");
-		writeStore("sb_school_type", state.schoolType);
-	});
-
-	var starts = document.querySelectorAll(".js-get-started");
-	for (var s = 0; s < starts.length; s++) {
-		starts[s].addEventListener("click", function () {
-			startRegistrationTimer();
-			navigateTo("screen-signup");
-		});
-	}
-
-	$("videoThumb").addEventListener("click", function () {
-		toast("▶ The demo video would play here");
-	});
-
-	$("landingLogin").addEventListener("click", function () {
-		openLogin();
-	});
-
-	// ========================================
-	// FLOW 1: SIGN UP
-	// ========================================
-
-	var payPref = $("payPref");
-	payPref.addEventListener("click", function (e) {
-		var btn = e.target.closest("[data-value]");
-		if (!btn) return;
-		selectInGroup(payPref, btn);
-		state.signupPayment = btn.getAttribute("data-value");
-	});
-
-	function completeSignup(method, name) {
-		var parentId = "parent_" + guid().slice(0, 8);
-		var addonVariant = getAddonVariant();
-		state.parent = { id: parentId, name: name || "", kids: [] };
-		state.justRegistered = true;
-		saveParent();
-
-		trackParentRegistered(method);
-		identifyParent(parentId, {
-			family_profile: "single_student",
-			school_cluster: $("schoolCluster").value,
-			preferred_payment_method: state.signupPayment,
-			notification_preference: pick(["push_and_email", "push_only", "email_only"]),
-			has_special_dietary_needs: false,
-			addon_menu_format: addonVariant === "Visual Tiled" ? "visual_recommendations" : "standard_list",
-			"Experiment: Mobile Landing Page Hero": state.heroVariant,
-		});
-
-		renderKidList();
-		navigateTo("screen-child", { clearHistory: true });
-	}
-
-	var socials = document.querySelectorAll(".js-social");
-	for (var so = 0; so < socials.length; so++) {
-		socials[so].addEventListener("click", function () {
-			var method = this.getAttribute("data-method");
-			var name = $("parentName").value.trim();
-			completeSignup(method, name);
-		});
-	}
-
-	$("signupForm").addEventListener("submit", function (e) {
-		e.preventDefault();
-		var name = $("parentName").value.trim();
-		var email = $("parentEmail").value.trim();
-		var err = $("signupError");
-		if (!name) {
-			err.textContent = "Please add your first name.";
-			return;
-		}
-		if (email.indexOf("@") < 1) {
-			err.textContent = "Please enter a valid email address.";
-			return;
-		}
-		err.textContent = "";
-		completeSignup("email", name);
-	});
-
-	// ========================================
-	// FLOW 1: ADD CHILD
-	// ========================================
-
-	var yearChips = $("yearChips");
-	yearChips.addEventListener("click", function (e) {
-		var btn = e.target.closest("[data-value]");
-		if (!btn) return;
-		selectInGroup(yearChips, btn);
-		state.yearLevel = btn.getAttribute("data-value");
-	});
-
-	function renderKidList() {
-		var kids = (state.parent && state.parent.kids) || [];
-		var html = "";
-		for (var i = 0; i < kids.length; i++) {
-			html +=
-				'<div class="kid-card"><div class="kid-avatar">' + (i % 2 ? "👧" : "🧒") + "</div>" +
-				"<div><strong>" + esc(kids[i].name) + "</strong><small>" + YEAR_LABEL[kids[i].yearLevel] + "</small></div>" +
-				(kids[i].dietary ? '<span class="tag">Dietary flag</span>' : '<span class="tag green">Ready</span>') +
-				"</div>";
-		}
-		$("kidList").innerHTML = html;
-		$("screen-child").classList.toggle("has-kids", kids.length > 0);
-	}
-
-	$("childForm").addEventListener("submit", function (e) {
-		e.preventDefault();
-		var name = $("childName").value.trim();
-		if (!name) {
-			$("childError").textContent = "Please add your child's first name.";
-			return;
-		}
-		$("childError").textContent = "";
-		var kid = {
-			name: name,
-			yearLevel: state.yearLevel,
-			dietary: $("childDietary").checked,
-			token: guid(),
+	// There is no sign-up in this demo: the first login in this browser
+	// creates a demo family whose profile stays the same until RESET.
+	function createParent() {
+		var multi = Math.random() < 0.4;
+		var kids = [{ name: "Sam" }];
+		if (multi) kids.push({ name: "Mia" });
+		return {
+			id: "parent_" + guid().slice(0, 8),
+			kids: kids,
+			profile: {
+				family_profile: multi ? "multi_student" : "single_student",
+				school_cluster: pick(["sydney_metro", "melbourne_metro", "brisbane_metro", "regional_nsw_vic"]),
+				preferred_payment_method: pick(["flexi_wallet", "apple_pay", "direct_debit"]),
+				notification_preference: pick(["push_and_email", "push_only", "email_only"]),
+				has_special_dietary_needs: Math.random() < 0.3,
+				addon_menu_format: getAddonVariant() === "Visual Tiled" ? "visual_recommendations" : "standard_list",
+			},
 		};
-		state.parent.kids.push(kid);
-		saveParent();
-
-		trackStudentProfileAdded(kid.yearLevel, kid.dietary, kid.token);
-		var anyDietary = state.parent.kids.some(function (k) {
-			return k.dietary;
-		});
-		updateParentProfile({
-			family_profile: state.parent.kids.length > 1 ? "multi_student" : "single_student",
-			has_special_dietary_needs: anyDietary,
-		});
-
-		this.reset();
-		state.yearLevel = "years_1_to_3";
-		selectInGroup(yearChips, yearChips.querySelector('[data-value="years_1_to_3"]'));
-		renderKidList();
-		$("screen-child").classList.add("form-hidden");
-		$("childHeading").textContent = state.parent.kids.length > 1 ? "Your kids" : "Your child";
-		toast(name + " added");
-	});
-
-	$("addAnotherKid").addEventListener("click", function () {
-		$("screen-child").classList.remove("form-hidden");
-		$("childHeading").textContent = "Add another child";
-		$("childName").focus();
-	});
-
-	$("kidsContinue").addEventListener("click", function () {
-		var kids = state.parent.kids;
-		$("successName").textContent = state.parent.name ? ", " + state.parent.name : "";
-		$("successKids").textContent =
-			kids.length > 1
-				? kids.map(function (k) { return k.name; }).join(" and ") + " are ready to order."
-				: kids[0].name + " is ready to order.";
-		navigateTo("screen-success", { clearHistory: true });
-	});
-
-	// ========================================
-	// FLOW 1: SUCCESS
-	// ========================================
-
-	var stores = document.querySelectorAll(".js-store");
-	for (var st = 0; st < stores.length; st++) {
-		stores[st].addEventListener("click", function () {
-			var store = this.getAttribute("data-store");
-			this.classList.add("clicked");
-			trackAppStoreLinkClicked(store);
-			toast(store === "apple_app_store" ? "Opening the App Store… (demo)" : "Opening Google Play… (demo)");
-		});
-	}
-
-	$("successContinue").addEventListener("click", function () {
-		openLogin();
-	});
-
-	// ========================================
-	// FLOW 2: LOGIN
-	// ========================================
-
-	function openLogin() {
-		var p = state.parent;
-		$("loginGreeting").textContent = p && p.name ? "Hi " + p.name + ", log in to order for your kids." : "Log in to order for your kids.";
-		var emailField = $("parentEmail").value.trim();
-		if (emailField) $("loginEmail").value = emailField;
-		navigateTo("screen-login", { clearHistory: !!state.justRegistered });
 	}
 
 	function completeLogin(loginType) {
-		var isFirst = state.justRegistered;
-		if (!state.parent) {
-			// A returning parent from another device: give them a demo family.
-			state.parent = { id: "parent_" + guid().slice(0, 8), name: "", kids: [{ name: "Sam", yearLevel: "years_1_to_3", dietary: false, token: guid() }] };
+		var isFirst = !state.parent;
+		if (isFirst) {
+			state.parent = createParent();
 			saveParent();
 		}
-		if (!state.parent.kids || !state.parent.kids.length) {
-			state.parent.kids = [{ name: "Sam", yearLevel: "years_1_to_3", dietary: false, token: guid() }];
-		}
-		if (!isFirst) identifyReturningParent(state.parent.id);
+		identifyParent(state.parent.id, state.parent.profile);
 		trackParentLoggedIn(loginType, isFirst);
-		state.justRegistered = false;
 		openMenu();
 	}
 
@@ -437,7 +249,7 @@
 	});
 
 	// ========================================
-	// FLOW 2: MENU
+	// MENU
 	// ========================================
 
 	function renderKidSwitch() {
@@ -531,7 +343,7 @@
 	}
 
 	// ========================================
-	// FLOW 2: ITEM SHEET
+	// ITEM SHEET
 	// ========================================
 
 	function sheetUnitPrice() {
@@ -622,7 +434,7 @@
 	});
 
 	// ========================================
-	// FLOW 2: CART
+	// CART
 	// ========================================
 
 	function cartTotal() {
@@ -724,8 +536,8 @@
 		renderCart();
 		var count = renderAddons();
 
-		// Payment default follows the parent's stated preference.
-		var prefersWallet = !state.signupPayment || state.signupPayment === "flexi_wallet";
+		// Payment default follows the parent's preferred_payment_method.
+		var prefersWallet = state.parent.profile.preferred_payment_method === "flexi_wallet";
 		document.querySelector('input[name="payWith"][value="' + (prefersWallet ? "cleared_wallet" : "cleared_card") + '"]').checked = true;
 
 		navigateTo("screen-cart");
@@ -800,7 +612,7 @@
 	});
 
 	// ========================================
-	// FLOW 2: CONFIRMED
+	// CONFIRMED
 	// ========================================
 
 	function renderConfirmation(total, payment, supplier) {
