@@ -93,15 +93,15 @@ export default defineConfig({
 		'unicorn/prefer-set-size': 'off',
 		'unicorn/prefer-string-replace-all': 'off',
 		'unicorn/prefer-string-slice': 'off',
-		'unicorn/prefer-top-level-await': 'off',
 	},
 	overrides: [
 		{
 			// Build scripts are CommonJS (package.json has no "type": "module"), so require() is
-			// the only import form available there.
+			// the only import form and top-level await is not available there.
 			files: ['scripts/**/*.js'],
 			rules: {
 				'typescript/no-require-imports': 'off',
+				'unicorn/prefer-top-level-await': 'off',
 			},
 		},
 		{
