@@ -84,7 +84,6 @@ export default defineConfig({
 		'unicorn/catch-error-name': 'off',
 		'unicorn/consistent-function-scoping': 'off',
 		'unicorn/numeric-separators-style': 'off',
-		'unicorn/prefer-node-protocol': 'off',
 		'unicorn/prefer-optional-catch-binding': 'off',
 	},
 	overrides: [

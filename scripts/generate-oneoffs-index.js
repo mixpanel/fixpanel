@@ -1,5 +1,5 @@
 const fs = require('fs-extra');
-const path = require('path');
+const path = require('node:path');
 
 const ONEOFFS_DIR = path.join(__dirname, '../oneoffs');
 const INDEX_FILE = path.join(ONEOFFS_DIR, 'index.html');
