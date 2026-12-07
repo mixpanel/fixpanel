@@ -123,7 +123,9 @@ export function AIPlaylistBuilder() {
     }
 
     // Simulate AI thinking delay
-    await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+    await new Promise(resolve => {
+      setTimeout(resolve, 1500 + Math.random() * 1000);
+    });
 
     // Generate playlist based on personality
     const playlistSize = Math.floor(

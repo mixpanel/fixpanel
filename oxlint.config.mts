@@ -60,7 +60,6 @@ export default defineConfig({
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'curly': 'off',
 		'no-console': 'off',
-		'no-promise-executor-return': 'off',
 		'no-unused-vars': 'off',
 		'no-useless-assignment': 'off',
 		'no-var': 'off',
