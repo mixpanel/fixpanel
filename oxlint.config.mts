@@ -62,7 +62,6 @@ export default defineConfig({
 		'no-console': 'off',
 		'no-unused-vars': 'off',
 		'object-shorthand': 'off',
-		'import/consistent-type-specifier-style': 'off',
 		'import/no-namespace': 'off',
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',

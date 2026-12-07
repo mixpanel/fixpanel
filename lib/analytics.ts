@@ -2,7 +2,8 @@
 // make sure this file is client-only so it never runs on the server
 "use client";
 
-import { type ClassValue, clsx } from "clsx";
+import { clsx } from "clsx";
+import type { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { MIXPANEL_PROXY } from "./mixpanel-snippet";
 
