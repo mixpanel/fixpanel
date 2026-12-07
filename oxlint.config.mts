@@ -81,9 +81,11 @@ export default defineConfig({
 		// because storage does not exist at prerender. setState in that effect is the intended
 		// pattern (10 sites).
 		'react/set-state-in-effect': 'off',
+		// These Record<string, T> maps are indexed by runtime strings (flag variants, URL params).
+		// With 'satisfies' every lookup would need a cast, which is weaker than the current type (6 sites).
+		'quality/no-known-value-widening': 'off',
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'quality/no-array-filter-map': 'off',
-		'quality/no-known-value-widening': 'off',
 		'quality/no-unsafe-dictionary-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',
