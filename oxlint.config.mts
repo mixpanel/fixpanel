@@ -57,8 +57,12 @@ export default defineConfig({
 		'nextjs/no-img-element': 'off',
 		'react/no-unescaped-entities': 'off',
 
+		// Preset rules kept off for this codebase.
+		// Style only. The codebase uses brace-less guard clauses (70 sites in 23 files), Prettier
+		// is not installed to reformat the autofix output, and the rule finds no bugs here.
+		curly: 'off',
+
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
-		'curly': 'off',
 		'no-console': 'off',
 		'no-unused-vars': 'off',
 		'import/no-namespace': 'off',
