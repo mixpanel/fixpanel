@@ -77,11 +77,14 @@ export default defineConfig({
 		// wobble); removing it changes what users see. The two Date.now/Math.random reports in
 		// ChatbotWidget are inside an event handler, not render (7 reports).
 		'react/purity': 'off',
+		// Static export: pages restore cart/form/step state from sessionStorage after mount,
+		// because storage does not exist at prerender. setState in that effect is the intended
+		// pattern (10 sites).
+		'react/set-state-in-effect': 'off',
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
 		'quality/no-unsafe-dictionary-type': 'off',
-		'react/set-state-in-effect': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',
 		'typescript/no-unsafe-assignment': 'off',
