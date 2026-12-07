@@ -189,7 +189,7 @@ export function ChatbotWidget() {
     // Track message sent
     if (window.mixpanel) {
       window.mixpanel.track('Chatbot Message Sent', {
-        message_text: inputValue.substring(0, 100), // Truncate for privacy
+        message_text: inputValue.slice(0, 100), // Truncate for privacy
         message_length: inputValue.length
       });
     }

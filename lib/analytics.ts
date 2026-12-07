@@ -71,7 +71,7 @@ function getMixpanelToken(): string {
     const urlParams = new URLSearchParams(window.location.search);
     const urlToken = urlParams.get('token');
     if (urlToken) {
-      console.log('[SDK]: Using token from URL:', urlToken.substring(0, 8) + '...');
+      console.log('[SDK]: Using token from URL:', urlToken.slice(0, 8) + '...');
       return urlToken;
     }
   }
@@ -366,7 +366,7 @@ export function cleanupEverything(): void {
     for (let i = 0; i < cookies.length; i++) {
       const cookie = cookies[i];
       const eqPos = cookie.indexOf("=");
-      const name = eqPos > -1 ? cookie.substring(0, eqPos).trim() : cookie.trim();
+      const name = eqPos > -1 ? cookie.slice(0, eqPos).trim() : cookie.trim();
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;";
       const domain = window.location.hostname;

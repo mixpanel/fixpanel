@@ -89,7 +89,6 @@ export default defineConfig({
 		'unicorn/prefer-number-properties': 'off',
 		'unicorn/prefer-optional-catch-binding': 'off',
 		'unicorn/prefer-string-replace-all': 'off',
-		'unicorn/prefer-string-slice': 'off',
 	},
 	overrides: [
 		{
