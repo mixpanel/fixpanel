@@ -1,5 +1,3 @@
-declare var mixpanel: any;
-
 import 'mixpanel-browser';
 
 declare module 'mixpanel-browser' {
