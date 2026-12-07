@@ -119,7 +119,7 @@ test.describe('iBank', () => {
     if (resetExists) {
       await page.evaluate(() => {
         const orig = window.location.reload;
-        window.location.reload = (() => console.log('[TEST]: Reload prevented')) as any;
+        window.location.reload = (() => console.log('[TEST]: Reload prevented'));
         window.RESET();
         setTimeout(() => { window.location.reload = orig; }, 100);
       });

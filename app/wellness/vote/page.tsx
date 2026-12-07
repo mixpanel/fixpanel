@@ -117,7 +117,7 @@ export default function VotePage() {
                 ...c,
                 votes: {
                   ...c.votes,
-                  [diagnosis]: c.votes[diagnosis as keyof typeof c.votes] + 1
+                  [diagnosis]: c.votes[diagnosis] + 1
                 }
               }
             : c

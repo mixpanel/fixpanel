@@ -105,7 +105,7 @@ test.describe('Smoke Tests', () => {
     if (resetExists) {
       await page.evaluate(() => {
         const orig = window.location.reload;
-        window.location.reload = (() => console.log('[TEST]: Prevented reload')) as any;
+        window.location.reload = (() => console.log('[TEST]: Prevented reload'));
         window.RESET();
         setTimeout(() => { window.location.reload = orig; }, 100);
       });

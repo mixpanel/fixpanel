@@ -193,7 +193,7 @@ export function VideoRecommenderModal(props: VideoRecommenderModalProps) {
   };
 
   // At this point, variant is guaranteed to be non-null due to early return above
-  const style = variantStyles[variant as Variant];
+  const style = variantStyles[variant];
 
   // Double check that style exists (should never happen due to early return, but TypeScript safety)
   if (!style) {

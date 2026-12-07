@@ -71,7 +71,6 @@ export default defineConfig({
 		'typescript/array-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-floating-promises': 'off',
-		'typescript/no-unnecessary-type-assertion': 'off',
 		'typescript/no-unsafe-argument': 'off',
 		'typescript/no-unsafe-assignment': 'off',
 		'typescript/no-unsafe-call': 'off',
