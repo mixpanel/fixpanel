@@ -61,11 +61,13 @@ export default defineConfig({
 		// Style only. The codebase uses brace-less guard clauses (70 sites in 23 files), Prettier
 		// is not installed to reformat the autofix output, and the rule finds no bugs here.
 		curly: 'off',
+		// `import * as React` and `import * as XPrimitive` is the shadcn/ui and Radix convention
+		// (25 imports). Rewriting them gains nothing and diverges from generated components.
+		'import/no-namespace': 'off',
 
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'no-console': 'off',
 		'no-unused-vars': 'off',
-		'import/no-namespace': 'off',
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
 		'quality/no-unsafe-dictionary-type': 'off',
