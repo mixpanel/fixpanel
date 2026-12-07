@@ -48,7 +48,6 @@ export function Header() {
   };
 
   const mixpanelUrl = getMixpanelUrl();
-  const isLinkDisabled = !mixpanelUrl;
 
   // Determine which microsite we're in
   const isFinancial = pathname.startsWith('/financial');
@@ -218,7 +217,7 @@ export function Header() {
           Reset
         </Link>
 
-        {isLinkDisabled ? (
+        {!mixpanelUrl ? (
           <span
             className="text-sm font-medium text-gray-400 cursor-not-allowed"
             title={isPolling ? "Loading device ID..." : "Device ID not available"}
@@ -228,7 +227,7 @@ export function Header() {
         ) : (
           <Link
             className="text-sm font-medium hover:underline underline-offset-4 text-purple-500"
-            href={mixpanelUrl!}
+            href={mixpanelUrl}
             target="_blank"
           >
             MIXPANEL
