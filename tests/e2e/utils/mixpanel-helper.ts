@@ -1,4 +1,5 @@
-import { Page, Request } from '@playwright/test';
+import type { Page} from '@playwright/test';
+import { Request } from '@playwright/test';
 
 /**
  * Helper class for intercepting and validating Mixpanel events during tests

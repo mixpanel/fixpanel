@@ -7,7 +7,8 @@ import { X, Send, Download, Share2, Sparkles, ListVideo, Play } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
-import { searchVideos, getRandomVideos, Video } from "./videoData";
+import type { Video } from "./videoData";
+import { searchVideos, getRandomVideos } from "./videoData";
 
 const experimentId = "me-tube-ai-playlist-maker";
 type Variant = "Control" | "A (greedy bot)" | "B (stingy bot)";

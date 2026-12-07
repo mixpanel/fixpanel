@@ -71,7 +71,6 @@ export default defineConfig({
 		'react/purity': 'off',
 		'react/set-state-in-effect': 'off',
 		'typescript/array-type': 'off',
-		'typescript/consistent-type-imports': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-floating-promises': 'off',
 		'typescript/no-unnecessary-type-assertion': 'off',
