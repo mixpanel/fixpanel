@@ -73,11 +73,14 @@ export default defineConfig({
 		// Moves component-local helpers (one returns JSX) to module scope. A refactor with no
 		// correctness gain; helpers next to their only caller is the codebase pattern (6 sites).
 		'unicorn/consistent-function-scoping': 'off',
+		// Math.random() during render is intentional demo randomness (fake vote %, like counts,
+		// wobble); removing it changes what users see. The two Date.now/Math.random reports in
+		// ChatbotWidget are inside an event handler, not render (7 reports).
+		'react/purity': 'off',
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
 		'quality/no-unsafe-dictionary-type': 'off',
-		'react/purity': 'off',
 		'react/set-state-in-effect': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',
