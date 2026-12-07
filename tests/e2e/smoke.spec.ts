@@ -45,7 +45,7 @@ test.describe('Smoke Tests', () => {
 
     consoleTracker.clearLogs();
 
-    const financialLink = await page.locator('a[href*="financial"]').first();
+    const financialLink = page.locator('a[href*="financial"]').first();
     if (await financialLink.isVisible()) {
       await financialLink.click();
       await page.waitForLoadState('networkidle');
@@ -172,7 +172,7 @@ test.describe('Smoke Tests', () => {
 
     consoleTracker.clearLogs();
 
-    const clickable = await page.locator('a, button').first();
+    const clickable = page.locator('a, button').first();
     if (await clickable.isVisible()) {
       await clickable.click();
       await page.waitForTimeout(500);
