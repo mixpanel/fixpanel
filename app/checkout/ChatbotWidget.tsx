@@ -316,7 +316,7 @@ export function ChatbotWidget() {
                   <p className="text-xs opacity-90">Always here to help!</p>
                 </div>
               </div>
-              <button
+              <button type="button"
                 onClick={handleClose}
                 className="hover:bg-white/20 rounded-lg p-1 transition-colors"
               >

@@ -123,7 +123,7 @@ export default function AccessControlPage() {
         <section className="w-full bg-white border-b border-slate-200">
           <div className="container px-4 md:px-6">
             <div className="flex space-x-8">
-              <button
+              <button type="button"
                 onClick={() => setSelectedTab("requests")}
                 className={`py-4 px-1 border-b-2 font-medium text-sm transition-all ${
                   selectedTab === "requests"
@@ -133,7 +133,7 @@ export default function AccessControlPage() {
               >
                 Pending Requests ({accessRequests.filter(r => r.status === "pending").length})
               </button>
-              <button
+              <button type="button"
                 onClick={() => setSelectedTab("services")}
                 className={`py-4 px-1 border-b-2 font-medium text-sm transition-all ${
                   selectedTab === "services"
@@ -143,7 +143,7 @@ export default function AccessControlPage() {
               >
                 Provisioned Services
               </button>
-              <button
+              <button type="button"
                 onClick={() => setSelectedTab("teams")}
                 className={`py-4 px-1 border-b-2 font-medium text-sm transition-all ${
                   selectedTab === "teams"

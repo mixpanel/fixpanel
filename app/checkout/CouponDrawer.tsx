@@ -200,7 +200,7 @@ export function CouponDrawer() {
                 }}
                 transition={{ duration: 3, repeat: Infinity }}
               />
-              <button
+              <button type="button"
                 onClick={handleClose}
                 className="absolute top-3 right-3 text-white/80 hover:text-white transition-colors"
               >

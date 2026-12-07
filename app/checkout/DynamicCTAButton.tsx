@@ -307,7 +307,7 @@ export function DynamicCTAButton() {
               />
 
               {/* Close button */}
-              <button
+              <button type="button"
                 onClick={handleCloseModal}
                 className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
               >
@@ -356,7 +356,7 @@ export function DynamicCTAButton() {
                   >
                     <div className="text-sm text-gray-600 mb-1">Discount Code:</div>
                     <div className="text-2xl font-mono font-bold text-gray-900">{modalContent.code}</div>
-                    <button
+                    <button type="button"
                       onClick={() => {
                         navigator.clipboard.writeText(modalContent.code);
                         if (window.mixpanel) {

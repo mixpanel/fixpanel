@@ -457,7 +457,7 @@ export default function VideoWatchPage() {
               transition={{ duration: 0.2 }}
             >
               {/* Close Button */}
-              <button
+              <button type="button"
                 onClick={() => setIsShareModalOpen(false)}
                 className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 active:scale-95 transition-all"
               >
@@ -505,28 +505,28 @@ export default function VideoWatchPage() {
               <div>
                 <label className="block text-sm font-medium mb-3">Share on Social Media</label>
                 <div className="grid grid-cols-2 gap-3">
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('twitter')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#1DA1F2] text-white rounded-lg hover:bg-[#1a8cd8] active:scale-95 transition-all"
                   >
                     <span className="text-xl">𝕏</span>
                     <span className="font-medium">Twitter</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('facebook')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#1877F2] text-white rounded-lg hover:bg-[#166fe5] active:scale-95 transition-all"
                   >
                     <span className="text-xl">f</span>
                     <span className="font-medium">Facebook</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('linkedin')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#0A66C2] text-white rounded-lg hover:bg-[#095196] active:scale-95 transition-all"
                   >
                     <span className="text-xl">in</span>
                     <span className="font-medium">LinkedIn</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('reddit')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#FF4500] text-white rounded-lg hover:bg-[#e03d00] active:scale-95 transition-all"
                   >

@@ -273,7 +273,7 @@ export function AIPlaylistBuilder() {
                     </div>
                     <p className="text-sm text-white/90">{personality.greeting}</p>
                   </div>
-                  <button
+                  <button type="button"
                     onClick={handleClose}
                     className="text-white/80 hover:text-white transition-colors hover:scale-110 active:scale-95"
                   >

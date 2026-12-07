@@ -255,7 +255,7 @@ export default function AdminLanding() {
 
       {/* Chatbot Toggle Button - Lower Right */}
       {!showChatbot && (
-        <button
+        <button type="button"
           onClick={() => setShowChatbot(true)}
           className="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full p-4 shadow-2xl hover:shadow-3xl hover:scale-110 active:scale-95 transition-all duration-300 group"
         >

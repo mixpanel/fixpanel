@@ -209,7 +209,7 @@ export default function VotePage() {
                       const wasVoted = hasVoted && isSelected;
 
                       return (
-                        <button
+                        <button type="button"
                           key={diagnosis}
                           onClick={() => !hasVoted && handleVote(diagnosis)}
                           disabled={hasVoted}

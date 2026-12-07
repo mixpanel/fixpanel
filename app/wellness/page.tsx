@@ -273,7 +273,7 @@ export default function WellnessLanding() {
 
       {/* Symptom Wheel Button - Lower Left */}
       {wheelButtonVisible && !showWheel && (
-        <button
+        <button type="button"
           onClick={() => {
             setShowWheel(true);
             if (typeof window !== "undefined" && window.mixpanel) {
