@@ -302,7 +302,7 @@ export default function EmployeesPage() {
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Employees Page Viewed", {
         total_employees: employees.length,
-        departments_count: Array.from(new Set(employees.map(emp => emp.department))).length,
+        departments_count: new Set(employees.map(emp => emp.department)).size,
         referrer: document.referrer || 'direct'
       });
     }

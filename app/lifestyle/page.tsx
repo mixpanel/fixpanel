@@ -329,7 +329,7 @@ export default function LifestyleLanding() {
         const mp = await waitForMixpanel();
         mp.track("Lifestyle Landing Viewed", {
           total_posts: posts.length,
-          tags_count: Array.from(new Set(posts.flatMap(p => p.tags))).length,
+          tags_count: new Set(posts.flatMap(p => p.tags)).size,
           time_of_day: new Date().getHours()
         });
       } catch (error) {
