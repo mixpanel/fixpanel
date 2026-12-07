@@ -7,7 +7,7 @@ const DELIVERABLES_DIR = path.join(__dirname, '../deliverables');
 const OUT_DIR = path.join(__dirname, '../out');
 
 // Directories and files to exclude from copying
-const EXCLUDE_PATTERNS = [
+const EXCLUDE_PATTERNS = new Set([
   'node_modules',
   '.DS_Store',
   'package.json',
@@ -15,7 +15,7 @@ const EXCLUDE_PATTERNS = [
   '.git',
   '.next',
   'dist'
-];
+]);
 
 async function copyOneoffs() {
   console.log('📦 Preparing oneoff microsites for build output...\n');
@@ -46,7 +46,7 @@ async function copyOneoffs() {
     // Get all subdirectories in oneoffs/
     const oneoffDirs = fs.readdirSync(ONEOFFS_DIR).filter(file => {
       const fullPath = path.join(ONEOFFS_DIR, file);
-      return fs.statSync(fullPath).isDirectory() && !EXCLUDE_PATTERNS.includes(file);
+      return fs.statSync(fullPath).isDirectory() && !EXCLUDE_PATTERNS.has(file);
     });
 
     if (oneoffDirs.length === 0) {
@@ -65,7 +65,7 @@ async function copyOneoffs() {
       await fs.copy(srcPath, destPath, {
         filter: (src) => {
           const baseName = path.basename(src);
-          return !EXCLUDE_PATTERNS.includes(baseName);
+          return !EXCLUDE_PATTERNS.has(baseName);
         }
       });
     }
@@ -111,7 +111,7 @@ async function copyDeliverables() {
   await fs.ensureDir(destDir);
 
   const files = fs.readdirSync(DELIVERABLES_DIR).filter(file => {
-    return !EXCLUDE_PATTERNS.includes(file) && file !== '.DS_Store';
+    return !EXCLUDE_PATTERNS.has(file) && file !== '.DS_Store';
   });
 
   if (files.length === 0) {
