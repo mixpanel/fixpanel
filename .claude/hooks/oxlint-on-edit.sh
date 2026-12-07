@@ -21,7 +21,7 @@ esac
 cd "$CLAUDE_PROJECT_DIR" || { echo "oxlint-on-edit: cannot cd to \$CLAUDE_PROJECT_DIR" >&2; exit 2; }
 
 # Files under ignorePatterns (oneoffs/, public/, ...) are not linted on purpose.
-if ! out=$(npx --no-install oxlint --no-error-on-unmatched-pattern "$file" 2>&1); then
+if ! out=$(npx --no -- oxlint --no-error-on-unmatched-pattern "$file" 2>&1); then
   printf '%s\n' "$out" >&2
   exit 2
 fi
