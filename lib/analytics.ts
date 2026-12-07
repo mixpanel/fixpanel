@@ -113,7 +113,7 @@ const mixpanelLoaded: Promise<any> = new Promise((resolve) => {
  * Read-only observers (the Header and Footer device-ID badge) must use this.
  * They render on the landing page, where we deliberately never initialize.
  */
-export function whenMixpanelLoaded(timeoutMs = 10000): Promise<any> {
+export function whenMixpanelLoaded(timeoutMs = 10_000): Promise<any> {
   let timer: ReturnType<typeof setTimeout>;
   const timeout = new Promise<never>((_resolve, reject) => {
     timer = setTimeout(() => {
@@ -126,7 +126,7 @@ export function whenMixpanelLoaded(timeoutMs = 10000): Promise<any> {
 }
 
 // Helper function to wait for Mixpanel to be ready
-export function waitForMixpanel(timeoutMs = 10000): Promise<any> {
+export function waitForMixpanel(timeoutMs = 10_000): Promise<any> {
   // The snippet buffers calls, so init is safe to request before the lib lands.
   // This also guarantees init runs before any caller starts tracking.
   initMixpanelOnce();
@@ -144,7 +144,7 @@ export async function trackMicrositeSession(micrositeName: string): Promise<void
 
     if (!sessionStorage.getItem(sessionKey)) {
       // Generate and register lucky number as super property
-      const luckyNumber = Math.floor(Math.random() * 1000000) + 1;
+      const luckyNumber = Math.floor(Math.random() * 1_000_000) + 1;
       mp.register({ luckyNumber });
       console.log('[SESSION]: Registered luckyNumber:', luckyNumber);
 

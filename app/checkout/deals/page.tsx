@@ -73,7 +73,7 @@ const dailyDeals = [
     description: "Burr grinder for the perfect coffee experience",
     rating: 4.6,
     reviews: 324,
-    timeLeft: 10800, // 3 hours
+    timeLeft: 10_800, // 3 hours
     claimed: 23,
     totalAvailable: 80,
     category: "Kitchen"

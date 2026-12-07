@@ -103,7 +103,7 @@ test.describe('Mixpanel Tracking Tests', () => {
 
     console.log('🎲 Lucky number:', luckyNumber);
     expect(luckyNumber).toBeGreaterThan(0);
-    expect(luckyNumber).toBeLessThanOrEqual(1000000);
+    expect(luckyNumber).toBeLessThanOrEqual(1_000_000);
 
     // Verify it's registered in Mixpanel
     const mpLuckyNumber = await page.evaluate(() => {
@@ -276,7 +276,7 @@ test.describe('Mixpanel Tracking Tests', () => {
   });
 
   test('All microsites track correctly', async ({ page }) => {
-    test.setTimeout(60000);
+    test.setTimeout(60_000);
     const microsites = [
       { path: '/financial', session: 'Session: iBank' },
       { path: '/checkout', session: 'Session: weBuy' },

@@ -25,7 +25,7 @@ export default function VideoWatchPage() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [views] = useState("1,337,420");
   // Random likes in range 35K-50K, dislikes in range 800-1500
-  const [likes, setLikes] = useState(Math.floor(Math.random() * (50000 - 35000 + 1)) + 35000);
+  const [likes, setLikes] = useState(Math.floor(Math.random() * (50_000 - 35_000 + 1)) + 35_000);
   const [dislikes, setDislikes] = useState(Math.floor(Math.random() * (1500 - 800 + 1)) + 800);
 
   // Animation states for visual feedback

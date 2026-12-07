@@ -60,7 +60,7 @@ export async function navigateAndWaitForLoad(page: Page, path: string) {
 
   // Wait for Mixpanel to initialize (optional - don't fail if it doesn't)
   try {
-    await page.waitForFunction(() => window.mixpanel !== undefined, { timeout: 10000 });
+    await page.waitForFunction(() => window.mixpanel !== undefined, { timeout: 10_000 });
   } catch {
     console.warn('Warning: Mixpanel did not initialize within 10 seconds');
     // Check if there were any errors
@@ -261,5 +261,5 @@ export const testData = {
   randomEmail: () => `test-${Date.now()}@example.com`,
   randomName: () => `Test User ${Date.now()}`,
   randomPhone: () => `555-${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`,
-  randomAmount: (min = 100, max = 10000) => Math.floor(Math.random() * (max - min + 1)) + min
+  randomAmount: (min = 100, max = 10_000) => Math.floor(Math.random() * (max - min + 1)) + min
 };

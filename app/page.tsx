@@ -27,7 +27,7 @@ export default function LandingPage() {
     // Show suggestion button after a delay
     const timer = setTimeout(() => {
       setShowSuggestionButton(true);
-    }, 53500);
+    }, 53_500);
 
     return () => clearTimeout(timer);
   }, []);

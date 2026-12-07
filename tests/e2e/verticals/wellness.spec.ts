@@ -185,7 +185,7 @@ test.describe('ourHeart', () => {
     console.log('⚡️ Load time:', `${loadTime}ms`);
     console.log('❌ Errors:', criticalErrors.length);
 
-    expect(loadTime).toBeLessThan(10000);
+    expect(loadTime).toBeLessThan(10_000);
     expect(criticalErrors).toHaveLength(0);
   });
 });

@@ -40,7 +40,7 @@ export default function ProductsPage() {
   const [investmentAmount, setInvestmentAmount] = useState(5000);
   const [riskTolerance, setRiskTolerance] = useState(50);
   const [autoInvest, setAutoInvest] = useState(false);
-  const [savingsGoal, setSavingsGoal] = useState(10000);
+  const [savingsGoal, setSavingsGoal] = useState(10_000);
   const [portfolioData, setPortfolioData] = useState([
     { name: "Stocks", value: 45 },
     { name: "Bonds", value: 30 },
