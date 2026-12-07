@@ -78,8 +78,8 @@ export default function SubmitPage() {
     }
 
     // Age validation - RIDICULOUS RESTRICTIONS!
-    const ageNum = parseInt(age);
-    if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+    const ageNum = Number.parseInt(age);
+    if (Number.isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
       errors.push("Age must be between 18 and 100");
     }
 

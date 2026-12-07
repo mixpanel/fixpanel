@@ -129,7 +129,7 @@ export default function DealsPage() {
       setTimers(prev => {
         const newTimers = { ...prev };
         Object.keys(newTimers).forEach(key => {
-          const id = parseInt(key);
+          const id = Number.parseInt(key);
           if (newTimers[id] > 0) {
             newTimers[id] -= 1;
 

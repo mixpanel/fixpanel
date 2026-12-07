@@ -99,7 +99,7 @@ test.describe('Mixpanel Tracking Tests', () => {
 
     // Extract the lucky number from logs
     const match = luckyNumberLog[0]?.match(/luckyNumber: (\d+)/);
-    const luckyNumber = match ? parseInt(match[1]) : null;
+    const luckyNumber = match ? Number.parseInt(match[1]) : null;
 
     console.log('🎲 Lucky number:', luckyNumber);
     expect(luckyNumber).toBeGreaterThan(0);

@@ -53,7 +53,7 @@ export default function SignUpPage() {
 
       if (savedStep) {
         try {
-          setStep(parseInt(savedStep));
+          setStep(Number.parseInt(savedStep));
           console.log('[KYC]: Resumed at step', savedStep);
         } catch (e) {
           console.error('Error loading step from sessionStorage:', e);
