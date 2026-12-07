@@ -70,6 +70,9 @@ export default defineConfig({
 		// prompts in the browser console (280 calls).
 		'no-console': 'off',
 
+		// Moves component-local helpers (one returns JSX) to module scope. A refactor with no
+		// correctness gain; helpers next to their only caller is the codebase pattern (6 sites).
+		'unicorn/consistent-function-scoping': 'off',
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
@@ -83,7 +86,6 @@ export default defineConfig({
 		'typescript/no-unsafe-member-access': 'off',
 		'typescript/no-unsafe-return': 'off',
 		'typescript/no-unsafe-type-assertion': 'off',
-		'unicorn/consistent-function-scoping': 'off',
 	},
 	overrides: [
 		{
