@@ -24,7 +24,7 @@ async function copyOneoffs() {
   try {
     await generateOneoffsIndex();
     console.log(''); // Add spacing after index generation
-  } catch (error) {
+  } catch {
     console.error('⚠️  Failed to generate oneoffs index, continuing with copy...');
   }
 

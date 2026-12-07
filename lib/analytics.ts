@@ -411,7 +411,7 @@ export function cleanupEverything(): void {
       window.sharedStorage.clear();
       console.log("[CLEANUP]: ✓ Shared storage cleared");
     }
-  } catch (e) {
+  } catch {
     console.log("[CLEANUP]: ⓘ Shared storage not available or clear failed");
   }
 

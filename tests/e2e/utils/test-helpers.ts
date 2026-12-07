@@ -60,7 +60,7 @@ export async function navigateAndWaitForLoad(page: Page, path: string) {
   // Wait for Mixpanel to initialize (optional - don't fail if it doesn't)
   try {
     await page.waitForFunction(() => window.mixpanel !== undefined, { timeout: 10000 });
-  } catch (error) {
+  } catch {
     console.warn('Warning: Mixpanel did not initialize within 10 seconds');
     // Check if there were any errors
     const pageErrors = await page.evaluate(() => {
