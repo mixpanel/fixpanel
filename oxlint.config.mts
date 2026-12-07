@@ -66,9 +66,11 @@ export default defineConfig({
 		'import/no-namespace': 'off',
 		// Style only: the preset wants Array<T>; the codebase uses T[] throughout (32 sites).
 		'typescript/array-type': 'off',
+		// Console output is a product feature: the demos log Mixpanel calls and print guided
+		// prompts in the browser console (280 calls).
+		'no-console': 'off',
 
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
-		'no-console': 'off',
 		'no-unused-vars': 'off',
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
