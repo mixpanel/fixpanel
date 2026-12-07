@@ -5,13 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, Gift, Zap, Rocket, AlertCircle } from "lucide-react";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
 
-// @ts-ignore
-declare global {
-  interface Window {
-    mixpanel: any;
-  }
-}
-
 interface CTAConfig {
   cta: string;         // Button text
   description: string; // Tooltip text
@@ -64,14 +57,13 @@ export function DynamicCTAButton() {
         if (value && typeof value === 'object' && 'cta' in value) {
           setConfig(value as CTAConfig);
           // Try to determine variant key for tracking
-          Object.entries(defaultConfigs).forEach(([key, cfg]) => {
-            if (cfg.cta === value.cta) {
-              setVariantKey(key);
-            }
-          });
+          const matchedKey = Object.entries(defaultConfigs).find(([, cfg]) => cfg.cta === value.cta)?.[0];
+          if (matchedKey) {
+            setVariantKey(matchedKey);
+          }
 
           window.mixpanel.track('Dynamic CTA Loaded', {
-            variant: variantKey || 'custom',
+            variant: matchedKey || 'custom',
             cta_text: value.cta,
             color: value.color
           });
@@ -309,7 +301,7 @@ export function DynamicCTAButton() {
               />
 
               {/* Close button */}
-              <button
+              <button type="button"
                 onClick={handleCloseModal}
                 className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
               >
@@ -358,9 +350,9 @@ export function DynamicCTAButton() {
                   >
                     <div className="text-sm text-gray-600 mb-1">Discount Code:</div>
                     <div className="text-2xl font-mono font-bold text-gray-900">{modalContent.code}</div>
-                    <button
+                    <button type="button"
                       onClick={() => {
-                        navigator.clipboard.writeText(modalContent.code);
+                        void navigator.clipboard.writeText(modalContent.code);
                         if (window.mixpanel) {
                           window.mixpanel.track('Dynamic CTA Code Copied', {
                             variant: variantKey,

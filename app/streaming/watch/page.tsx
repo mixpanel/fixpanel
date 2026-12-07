@@ -25,7 +25,7 @@ export default function VideoWatchPage() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [views] = useState("1,337,420");
   // Random likes in range 35K-50K, dislikes in range 800-1500
-  const [likes, setLikes] = useState(Math.floor(Math.random() * (50000 - 35000 + 1)) + 35000);
+  const [likes, setLikes] = useState(Math.floor(Math.random() * (50_000 - 35_000 + 1)) + 35_000);
   const [dislikes, setDislikes] = useState(Math.floor(Math.random() * (1500 - 800 + 1)) + 800);
 
   // Animation states for visual feedback
@@ -195,8 +195,8 @@ export default function VideoWatchPage() {
           channel: channelName
         });
       }
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch (error) {
+      console.error('Failed to copy:', error);
     }
   };
 
@@ -206,7 +206,7 @@ export default function VideoWatchPage() {
       window.mixpanel.track('Social Share Clicked', {
         video_title: videoTitle,
         channel: channelName,
-        platform: platform
+        platform
       });
     }
 
@@ -457,7 +457,7 @@ export default function VideoWatchPage() {
               transition={{ duration: 0.2 }}
             >
               {/* Close Button */}
-              <button
+              <button type="button"
                 onClick={() => setIsShareModalOpen(false)}
                 className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 active:scale-95 transition-all"
               >
@@ -479,7 +479,7 @@ export default function VideoWatchPage() {
                     className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm bg-gray-50"
                   />
                   <Button
-                    onClick={handleCopyLink}
+                    onClick={() => void handleCopyLink()}
                     className={`${
                       copyLinkSuccess
                         ? 'bg-green-500 hover:bg-green-600'
@@ -505,28 +505,28 @@ export default function VideoWatchPage() {
               <div>
                 <label className="block text-sm font-medium mb-3">Share on Social Media</label>
                 <div className="grid grid-cols-2 gap-3">
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('twitter')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#1DA1F2] text-white rounded-lg hover:bg-[#1a8cd8] active:scale-95 transition-all"
                   >
                     <span className="text-xl">𝕏</span>
                     <span className="font-medium">Twitter</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('facebook')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#1877F2] text-white rounded-lg hover:bg-[#166fe5] active:scale-95 transition-all"
                   >
                     <span className="text-xl">f</span>
                     <span className="font-medium">Facebook</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('linkedin')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#0A66C2] text-white rounded-lg hover:bg-[#095196] active:scale-95 transition-all"
                   >
                     <span className="text-xl">in</span>
                     <span className="font-medium">LinkedIn</span>
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => handleSocialShare('reddit')}
                     className="flex items-center justify-center gap-2 px-4 py-3 bg-[#FF4500] text-white rounded-lg hover:bg-[#e03d00] active:scale-95 transition-all"
                   >

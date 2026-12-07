@@ -1,11 +1,11 @@
 const fs = require('fs-extra');
-const path = require('path');
+const path = require('node:path');
 
 const ONEOFFS_DIR = path.join(__dirname, '../oneoffs');
 const INDEX_FILE = path.join(ONEOFFS_DIR, 'index.html');
 
 // Directories and files to exclude from listing
-const EXCLUDE_PATTERNS = [
+const EXCLUDE_PATTERNS = new Set([
   'node_modules',
   '.DS_Store',
   'package.json',
@@ -13,7 +13,7 @@ const EXCLUDE_PATTERNS = [
   '.git',
   '.next',
   'dist'
-];
+]);
 
 /**
  * Scan the oneoffs directory and build a structure of folders and HTML files
@@ -27,7 +27,7 @@ function scanOneoffsDirectory() {
 
     for (const item of items) {
       // Skip excluded patterns and the generated index.html at root
-      if (EXCLUDE_PATTERNS.includes(item) || item === 'index.html') continue;
+      if (EXCLUDE_PATTERNS.has(item) || item === 'index.html') continue;
 
       const itemPath = path.join(ONEOFFS_DIR, item);
       const stat = fs.statSync(itemPath);
@@ -36,7 +36,7 @@ function scanOneoffsDirectory() {
         // Scan for HTML files in this directory
         const files = fs.readdirSync(itemPath);
         const htmlFiles = files
-          .filter(file => file.endsWith('.html') && !EXCLUDE_PATTERNS.includes(file))
+          .filter(file => file.endsWith('.html') && !EXCLUDE_PATTERNS.has(file))
           .sort(); // Sort alphabetically
 
         if (htmlFiles.length > 0) {
@@ -305,8 +305,8 @@ module.exports = generateOneoffsIndex;
 
 // Run if called directly
 if (require.main === module) {
-  generateOneoffsIndex().catch(err => {
-    console.error(err);
+  generateOneoffsIndex().catch((/** @type {unknown} */ error) => {
+    console.error(error);
     process.exit(1);
   });
 }

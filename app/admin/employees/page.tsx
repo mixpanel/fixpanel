@@ -302,7 +302,7 @@ export default function EmployeesPage() {
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Employees Page Viewed", {
         total_employees: employees.length,
-        departments_count: Array.from(new Set(employees.map(emp => emp.department))).length,
+        departments_count: new Set(employees.map(emp => emp.department)).size,
         referrer: document.referrer || 'direct'
       });
     }
@@ -548,7 +548,7 @@ export default function EmployeesPage() {
             <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
               <div className="p-6 border-b border-slate-200 flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-slate-900">Add New Employee</h2>
-                <button
+                <button type="button"
                   onClick={() => setShowAddModal(false)}
                   className="text-slate-400 hover:text-slate-600 hover:scale-110 active:scale-95 transition-all"
                 >
@@ -635,7 +635,7 @@ export default function EmployeesPage() {
                     <p className="text-blue-100">{selectedEmployee.role}</p>
                   </div>
                 </div>
-                <button
+                <button type="button"
                   onClick={() => setSelectedEmployee(null)}
                   className="text-white hover:text-blue-200 hover:scale-110 active:scale-95 transition-all"
                 >
@@ -726,7 +726,7 @@ export default function EmployeesPage() {
                     You don't have permission to perform this action. Please contact your administrator.
                   </p>
                 </div>
-                <button
+                <button type="button"
                   onClick={() => setShowPermissionError(false)}
                   className="text-red-500 hover:text-red-700 ml-3"
                 >
@@ -749,7 +749,7 @@ export default function EmployeesPage() {
                     Unable to export employee data to CSV. The file could not be generated. Please try again later.
                   </p>
                 </div>
-                <button
+                <button type="button"
                   onClick={() => setShowExportError(false)}
                   className="text-red-500 hover:text-red-700 ml-3"
                 >

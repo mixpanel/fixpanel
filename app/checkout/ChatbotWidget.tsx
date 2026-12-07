@@ -6,13 +6,6 @@ import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
 import { products } from "./products";
 
-// @ts-ignore
-declare global {
-  interface Window {
-    mixpanel: any;
-  }
-}
-
 interface Message {
   id: number;
   text: string;
@@ -190,7 +183,7 @@ export function ChatbotWidget() {
     // Track message sent
     if (window.mixpanel) {
       window.mixpanel.track('Chatbot Message Sent', {
-        message_text: inputValue.substring(0, 100), // Truncate for privacy
+        message_text: inputValue.slice(0, 100), // Truncate for privacy
         message_length: inputValue.length
       });
     }
@@ -203,7 +196,7 @@ export function ChatbotWidget() {
   };
 
   const generateBotResponse = (userInput: string) => {
-    let response = "";
+    let response: string;
     let recommendedProducts: typeof products | undefined;
 
     // Check for matching triggers
@@ -317,7 +310,7 @@ export function ChatbotWidget() {
                   <p className="text-xs opacity-90">Always here to help!</p>
                 </div>
               </div>
-              <button
+              <button type="button"
                 onClick={handleClose}
                 className="hover:bg-white/20 rounded-lg p-1 transition-colors"
               >

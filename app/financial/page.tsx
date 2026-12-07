@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export default function HomePage() {
     document.title = "iBank";
 
     // Track session start
-    trackMicrositeSession('iBank');
+    void trackMicrositeSession('iBank');
 
     const taglines = [
       "Fix Your Finances with Data-Driven Insights.",

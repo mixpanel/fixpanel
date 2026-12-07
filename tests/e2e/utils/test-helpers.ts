@@ -1,4 +1,5 @@
-import { Page, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 /**
  * Common test utilities and helpers
@@ -59,13 +60,13 @@ export async function navigateAndWaitForLoad(page: Page, path: string) {
 
   // Wait for Mixpanel to initialize (optional - don't fail if it doesn't)
   try {
-    await page.waitForFunction(() => typeof window.mixpanel !== 'undefined', { timeout: 10000 });
-  } catch (error) {
+    await page.waitForFunction(() => window.mixpanel !== undefined, { timeout: 10_000 });
+  } catch {
     console.warn('Warning: Mixpanel did not initialize within 10 seconds');
     // Check if there were any errors
     const pageErrors = await page.evaluate(() => {
       return {
-        mixpanelExists: typeof window.mixpanel !== 'undefined',
+        mixpanelExists: window.mixpanel !== undefined,
         errors: (window as any)._pageErrors || []
       };
     });
@@ -218,7 +219,7 @@ export async function getConsoleMessages(page: Page): Promise<string[]> {
  */
 export async function isMixpanelInitialized(page: Page): Promise<boolean> {
   return await page.evaluate(() => {
-    return typeof window.mixpanel !== 'undefined' &&
+    return window.mixpanel !== undefined &&
            typeof window.mixpanel.track === 'function' &&
            typeof window.mixpanel.get_distinct_id === 'function';
   });
@@ -260,5 +261,5 @@ export const testData = {
   randomEmail: () => `test-${Date.now()}@example.com`,
   randomName: () => `Test User ${Date.now()}`,
   randomPhone: () => `555-${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`,
-  randomAmount: (min = 100, max = 10000) => Math.floor(Math.random() * (max - min + 1)) + min
+  randomAmount: (min = 100, max = 10_000) => Math.floor(Math.random() * (max - min + 1)) + min
 };

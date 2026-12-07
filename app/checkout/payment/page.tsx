@@ -81,8 +81,8 @@ export default function CheckoutPage() {
           setShipping(calculatedShipping);
           setTax(calculatedTax);
           setOrderTotal(calculatedTotal);
-        } catch (e) {
-          console.error('Error loading cart from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading cart from sessionStorage:', error);
         }
       }
     }
@@ -184,10 +184,10 @@ export default function CheckoutPage() {
             quantity: item.quantity,
             category: item.category
           })),
-          subtotal: subtotal,
-          discount: discount,
-          shipping: shipping,
-          tax: tax
+          subtotal,
+          discount,
+          shipping,
+          tax
         });
       }
     }, 3000);

@@ -46,17 +46,17 @@ export default function SignUpPage() {
         try {
           setFormData(JSON.parse(savedFormData));
           console.log('[KYC]: Loaded saved form data from session');
-        } catch (e) {
-          console.error('Error loading form data from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading form data from sessionStorage:', error);
         }
       }
 
       if (savedStep) {
         try {
-          setStep(parseInt(savedStep));
+          setStep(Number.parseInt(savedStep));
           console.log('[KYC]: Resumed at step', savedStep);
-        } catch (e) {
-          console.error('Error loading step from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading step from sessionStorage:', error);
         }
       }
     }

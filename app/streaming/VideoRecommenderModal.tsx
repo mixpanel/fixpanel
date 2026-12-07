@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
-import { XIcon, FlagIcon, PlayIcon, SparklesIcon, TrendingUpIcon, ClockIcon } from "lucide-react";
+import { XIcon, FlagIcon, PlayIcon, SparklesIcon, ClockIcon } from "lucide-react";
 
 const experimentId = "me-tube-video-recommender";
 type Variant = "A (meme engine)" | "B (demographics)" | "C (control)";
@@ -193,7 +193,7 @@ export function VideoRecommenderModal(props: VideoRecommenderModalProps) {
   };
 
   // At this point, variant is guaranteed to be non-null due to early return above
-  const style = variantStyles[variant as Variant];
+  const style = variantStyles[variant];
 
   // Double check that style exists (should never happen due to early return, but TypeScript safety)
   if (!style) {

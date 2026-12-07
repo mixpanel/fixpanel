@@ -18,6 +18,17 @@ import {
   SearchIcon,
 } from "lucide-react";
 
+const stats = {
+  totalEmployees: 847,
+  activeEmployees: 821,
+  pendingOnboarding: 12,
+  offboardingInProgress: 4,
+  totalDevices: 1243,
+  activeServices: 156,
+  avgServiceUtilization: 73,
+  pendingAccessRequests: 18,
+};
+
 export default function AdminDashboard() {
   useEffect(() => {
     if (typeof window !== "undefined" && window.mixpanel) {
@@ -28,19 +39,7 @@ export default function AdminDashboard() {
         referrer: document.referrer || 'direct'
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const stats = {
-    totalEmployees: 847,
-    activeEmployees: 821,
-    pendingOnboarding: 12,
-    offboardingInProgress: 4,
-    totalDevices: 1243,
-    activeServices: 156,
-    avgServiceUtilization: 73,
-    pendingAccessRequests: 18,
-  };
 
   const recentActivities = [
     { user: "Sarah Chen", action: "Provisioned access to Salesforce", time: "2 minutes ago", status: "success" },

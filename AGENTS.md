@@ -42,7 +42,7 @@ This repo is public. Never write a customer name, an internal number, a non-demo
 - `npm run dev` - Start development server (http://localhost:3000)
 - `npm run build` - Build for production (includes copying oneoffs folder to output)
 - `npm start` - Start production server
-- `npm run lint` - Run ESLint
+- `npm run lint` - Run oxlint (type-aware lint plus TypeScript type check, config in `oxlint.config.mts`)
 - `npm run typecheck` - Run TypeScript type checking
 
 ### Testing & Serving Commands
@@ -56,6 +56,13 @@ This repo is public. Never write a customer name, an internal number, a non-demo
 
 ### Build Process
 The build command (`npm run build`) uses Next.js static export and includes a post-build step (`postbuild` script) that automatically copies all oneoff microsites from `./oneoffs/` to `./out/` for deployment alongside the main app. The script excludes build artifacts like `node_modules/`, `package.json`, and `package-lock.json`. `copy-oneoffs.js` also copies `./deliverables/` (including subdirectories, e.g. `deliverables/gartner/` and its images) to `out/`. Pages serves the uploaded artifact directly (no Jekyll), so subfolders/images/fonts ship as-is.
+
+## Linting and types
+- Run `npm run lint` and `npm run typecheck` before you call work done. Both must pass.
+- `npm run lint` is oxlint with type-aware rules and the TypeScript 7 type check (`oxlint.config.mts`). A Claude Code hook (`.claude/hooks/oxlint-on-edit.sh`) lints each JS/TS file after an edit.
+- Fix the cause of an error. Do not add disable comments, `any`, `@ts-ignore`, or casts to get past it.
+- Mixpanel types live in `globals.d.ts`. Extend them there when you use a new SDK method.
+- Rules that are off have their reason next to them in `oxlint.config.mts`. Do not change a rule without writing the reason there.
 
 ## Deliverables (large self-contained HTML decks)
 
@@ -227,7 +234,7 @@ These oneoff microsites are automatically copied to the build output during the 
 - Uses strict TypeScript configuration
 - Path aliasing: `@/*` maps to project root
 - Includes type definitions for Mixpanel browser SDK
-- Some Mixpanel integrations use `@ts-ignore` due to type limitations
+- `window.mixpanel` is typed as `AppMixpanel` in `globals.d.ts` (SDK types, with flag values and properties as JSON). No `@ts-ignore` remains.
 
 ## Testing Infrastructure
 - Playwright for browser testing. Two project tiers in `playwright.config.ts`:

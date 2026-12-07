@@ -154,7 +154,7 @@ test.describe('Opt-in/Opt-out Flow Tests', () => {
       await page.evaluate(() => {
         window.RESET();
       });
-    } catch (error) {
+    } catch {
       // Navigation will be aborted, which is expected
     }
 

@@ -2,7 +2,8 @@
 // make sure this file is client-only so it never runs on the server
 "use client";
 
-import { type ClassValue, clsx } from "clsx";
+import { clsx } from "clsx";
+import type { ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { MIXPANEL_PROXY } from "./mixpanel-snippet";
 
@@ -71,7 +72,7 @@ function getMixpanelToken(): string {
     const urlParams = new URLSearchParams(window.location.search);
     const urlToken = urlParams.get('token');
     if (urlToken) {
-      console.log('[SDK]: Using token from URL:', urlToken.substring(0, 8) + '...');
+      console.log('[SDK]: Using token from URL:', urlToken.slice(0, 8) + '...');
       return urlToken;
     }
   }
@@ -112,7 +113,7 @@ const mixpanelLoaded: Promise<any> = new Promise((resolve) => {
  * Read-only observers (the Header and Footer device-ID badge) must use this.
  * They render on the landing page, where we deliberately never initialize.
  */
-export function whenMixpanelLoaded(timeoutMs = 10000): Promise<any> {
+export function whenMixpanelLoaded(timeoutMs = 10_000): Promise<any> {
   let timer: ReturnType<typeof setTimeout>;
   const timeout = new Promise<never>((_resolve, reject) => {
     timer = setTimeout(() => {
@@ -125,7 +126,7 @@ export function whenMixpanelLoaded(timeoutMs = 10000): Promise<any> {
 }
 
 // Helper function to wait for Mixpanel to be ready
-export function waitForMixpanel(timeoutMs = 10000): Promise<any> {
+export function waitForMixpanel(timeoutMs = 10_000): Promise<any> {
   // The snippet buffers calls, so init is safe to request before the lib lands.
   // This also guarantees init runs before any caller starts tracking.
   initMixpanelOnce();
@@ -143,7 +144,7 @@ export async function trackMicrositeSession(micrositeName: string): Promise<void
 
     if (!sessionStorage.getItem(sessionKey)) {
       // Generate and register lucky number as super property
-      const luckyNumber = Math.floor(Math.random() * 1000000) + 1;
+      const luckyNumber = Math.floor(Math.random() * 1_000_000) + 1;
       mp.register({ luckyNumber });
       console.log('[SESSION]: Registered luckyNumber:', luckyNumber);
 
@@ -177,10 +178,6 @@ function getParams() {
   return qsToObj(window.location.search);
 }
 
-// now *inside* your initMixpanel (or wherever) you do:
-const PARAMS = getParams();
-const { user = "" } = PARAMS;
-
 export function initMixpanelOnce() {
   if (initialized) return mixpanel;
 
@@ -194,7 +191,6 @@ export function initMixpanelOnce() {
 
   mixpanel.init(MIXPANEL_TOKEN, {
     // your existing options ↓
-    //@ts-ignore
     flags: {}, // ! turn on Mixpanel's feature flags
     visual_experiments: true, // ! turn on Mixpanel's visual experiments
 
@@ -267,7 +263,6 @@ export function initMixpanelOnce() {
 
         // The snippet already put the instance on window; keep this explicit
         // so the debugging contract stays obvious.
-        // @ts-ignore
         window.mixpanel = mp;
 
         // Monkey patch track to log to the console
@@ -301,7 +296,6 @@ export function initMixpanelOnce() {
         }
 
         // Expose global RESET function
-        // @ts-ignore
         window.RESET = () => nukePanel();
       }
     },
@@ -351,16 +345,16 @@ export function cleanupEverything(): void {
   try {
     localStorage.clear();
     console.log("[CLEANUP]: ✓ localStorage cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ localStorage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ localStorage clear failed:", error);
   }
 
   // 3. Clear ALL sessionStorage
   try {
     sessionStorage.clear();
     console.log("[CLEANUP]: ✓ sessionStorage cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ sessionStorage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ sessionStorage clear failed:", error);
   }
 
   // 4. Clear ALL cookies
@@ -369,52 +363,52 @@ export function cleanupEverything(): void {
     for (let i = 0; i < cookies.length; i++) {
       const cookie = cookies[i];
       const eqPos = cookie.indexOf("=");
-      const name = eqPos > -1 ? cookie.substring(0, eqPos).trim() : cookie.trim();
+      const name = eqPos > -1 ? cookie.slice(0, eqPos).trim() : cookie.trim();
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;";
       const domain = window.location.hostname;
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=" + domain;
     }
     console.log("[CLEANUP]: ✓ Cookies cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ Cookie clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ Cookie clear failed:", error);
   }
 
   // 5. Clear ALL IndexedDB databases
   try {
     if (window.indexedDB && window.indexedDB.databases) {
-      window.indexedDB.databases().then((databases) => {
+      void window.indexedDB.databases().then((databases) => {
         databases.forEach((db) => {
           if (db.name) window.indexedDB.deleteDatabase(db.name);
         });
       });
       console.log("[CLEANUP]: ✓ IndexedDB cleared");
     }
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ IndexedDB clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ IndexedDB clear failed:", error);
   }
 
   // 6. Clear ALL Cache storage
   try {
     if (window.caches) {
-      caches.keys().then((names) => {
-        names.forEach((name) => caches.delete(name));
+      void caches.keys().then((names) => {
+        names.forEach((name) => {
+          void caches.delete(name);
+        });
       });
       console.log("[CLEANUP]: ✓ Cache storage cleared");
     }
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ Cache storage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ Cache storage clear failed:", error);
   }
 
   // 7. Clear Shared storage (experimental API)
   try {
-    // @ts-ignore
     if (window.sharedStorage) {
-      // @ts-ignore
-      window.sharedStorage.clear();
+      void window.sharedStorage.clear();
       console.log("[CLEANUP]: ✓ Shared storage cleared");
     }
-  } catch (e) {
+  } catch {
     console.log("[CLEANUP]: ⓘ Shared storage not available or clear failed");
   }
 
@@ -482,7 +476,7 @@ export function nukePanel(): void {
     z-index: 9999;
     pointer-events: none;
   `;
-  document.body.appendChild(overlay);
+  document.body.append(overlay);
 
   // Trigger fade in
   requestAnimationFrame(() => {
@@ -572,6 +566,5 @@ function documentAllMethods(obj: any, seen = new WeakSet(), indent = "") {
 }
 
 if (typeof window !== "undefined") {
-  // @ts-ignore
   window.documentAllMethods = documentAllMethods;
 }

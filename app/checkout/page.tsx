@@ -33,15 +33,15 @@ export default function WeBuyHomePage() {
     document.title = "weBuy";
 
     // Track session start
-    trackMicrositeSession('weBuy');
+    void trackMicrositeSession('weBuy');
 
     if (typeof window !== 'undefined') {
       const savedCart = sessionStorage.getItem('theybuy_cart');
       if (savedCart) {
         try {
           setCart(JSON.parse(savedCart));
-        } catch (e) {
-          console.error('Error loading cart from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading cart from sessionStorage:', error);
         }
       }
     }

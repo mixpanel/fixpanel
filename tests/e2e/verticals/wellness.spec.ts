@@ -119,7 +119,7 @@ test.describe('ourHeart', () => {
     if (resetExists) {
       await page.evaluate(() => {
         const orig = window.location.reload;
-        window.location.reload = (() => console.log('[TEST]: Reload prevented')) as any;
+        window.location.reload = (() => console.log('[TEST]: Reload prevented'));
         window.RESET();
         setTimeout(() => { window.location.reload = orig; }, 100);
       });
@@ -156,7 +156,7 @@ test.describe('ourHeart', () => {
     await page.waitForTimeout(2000);
 
     const hasFlagsAPI = await page.evaluate(() => {
-      return typeof window.mixpanel?.flags !== 'undefined';
+      return window.mixpanel?.flags !== undefined;
     });
 
     console.log('🚩 Flags API:', hasFlagsAPI ? '✅' : '❌');
@@ -185,7 +185,7 @@ test.describe('ourHeart', () => {
     console.log('⚡️ Load time:', `${loadTime}ms`);
     console.log('❌ Errors:', criticalErrors.length);
 
-    expect(loadTime).toBeLessThan(10000);
+    expect(loadTime).toBeLessThan(10_000);
     expect(criticalErrors).toHaveLength(0);
   });
 });

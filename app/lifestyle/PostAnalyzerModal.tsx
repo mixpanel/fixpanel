@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
-import { XIcon, FlagIcon, BrainIcon, SparklesIcon, BookOpenIcon } from "lucide-react";
+import { XIcon, FlagIcon, BrainIcon, SparklesIcon } from "lucide-react";
 
 const experimentId = "we-read-post-analyzer";
 type Variant = "present day engine (A)" | "historical engine (B)" | "control (C)";

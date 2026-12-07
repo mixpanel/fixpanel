@@ -11,7 +11,6 @@ import {
   ThumbsUpIcon,
   MessagesSquareIcon,
   BrainIcon,
-  TrendingUpIcon,
   UsersIcon,
   SparklesIcon,
   ActivityIcon,
@@ -27,7 +26,7 @@ export default function WellnessLanding() {
     document.title = "ourHeart";
 
     // Track session start
-    trackMicrositeSession('ourHeart');
+    void trackMicrositeSession('ourHeart');
 
     // Fade in the wheel button after page loads
     setTimeout(() => {
@@ -274,7 +273,7 @@ export default function WellnessLanding() {
 
       {/* Symptom Wheel Button - Lower Left */}
       {wheelButtonVisible && !showWheel && (
-        <button
+        <button type="button"
           onClick={() => {
             setShowWheel(true);
             if (typeof window !== "undefined" && window.mixpanel) {

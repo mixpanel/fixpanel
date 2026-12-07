@@ -25,8 +25,8 @@ export default function KYCSuccessPage() {
           const data = JSON.parse(completedData);
           setFormData(data);
           console.log('[KYC SUCCESS]: Loaded completed KYC data');
-        } catch (e) {
-          console.error('Error loading KYC data:', e);
+        } catch (error) {
+          console.error('Error loading KYC data:', error);
           // Redirect to signup if no data
           router.push('/financial/signup');
         }

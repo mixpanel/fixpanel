@@ -99,11 +99,11 @@ test.describe('Mixpanel Tracking Tests', () => {
 
     // Extract the lucky number from logs
     const match = luckyNumberLog[0]?.match(/luckyNumber: (\d+)/);
-    const luckyNumber = match ? parseInt(match[1]) : null;
+    const luckyNumber = match ? Number.parseInt(match[1]) : null;
 
     console.log('🎲 Lucky number:', luckyNumber);
     expect(luckyNumber).toBeGreaterThan(0);
-    expect(luckyNumber).toBeLessThanOrEqual(1000000);
+    expect(luckyNumber).toBeLessThanOrEqual(1_000_000);
 
     // Verify it's registered in Mixpanel
     const mpLuckyNumber = await page.evaluate(() => {
@@ -221,7 +221,7 @@ test.describe('Mixpanel Tracking Tests', () => {
       return {
         local: localStorage.length,
         session: sessionStorage.length,
-        mixpanelKeys: mixpanelKeys,
+        mixpanelKeys,
         mixpanelExists: typeof window.mixpanel?.get_distinct_id === 'function'
       };
     });
@@ -275,8 +275,8 @@ test.describe('Mixpanel Tracking Tests', () => {
     console.log('✅ No third user - clean separation between microsites');
   });
 
-  //@ts-ignore
   test('All microsites track correctly', async ({ page }) => {
+    test.setTimeout(60_000);
     const microsites = [
       { path: '/financial', session: 'Session: iBank' },
       { path: '/checkout', session: 'Session: weBuy' },
@@ -318,7 +318,7 @@ test.describe('Mixpanel Tracking Tests', () => {
         await page.waitForTimeout(1000);
       }
     }
-  }, { timeout: 60000 });
+  });
 
   test('Config initialized', async ({ page }) => {
     await page.goto('/financial');
@@ -330,7 +330,7 @@ test.describe('Mixpanel Tracking Tests', () => {
       return {
         token: window.mixpanel.config.token,
         api_host: window.mixpanel.config.api_host,
-        has_autocapture: typeof window.mixpanel.config.autocapture !== 'undefined'
+        has_autocapture: window.mixpanel.config.autocapture !== undefined
       };
     });
 

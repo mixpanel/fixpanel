@@ -89,8 +89,8 @@ jobs:
         with:
           path: ./out
 
-  # Lint (required gate). Type checking runs in the build job, which first
-  # generates Next.js's next-env.d.ts (needed for asset/image module types).
+  # Lint (required gate). oxlint also type-checks (options.typeCheck in oxlint.config.mts).
+  # assets.d.ts supplies asset module types, so this job does not need a build first.
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -99,7 +99,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e  # v6
         with:
-          node-version: "20"
+          # oxlint.config.mts and the preset's JS plugins need Node 22.18+.
+          node-version: "24"
           cache: npm
       - name: Install dependencies
         run: npm ci

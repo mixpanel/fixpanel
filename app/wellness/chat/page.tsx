@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BrainIcon, SendIcon, Share2Icon, Loader2Icon, CheckCircleIcon } from "lucide-react";
@@ -198,7 +197,7 @@ export default function ChatPage() {
                   "My back hurts from sitting all day",
                   "I think I'm allergic to mornings",
                 ].map((prompt, idx) => (
-                  <button
+                  <button type="button"
                     key={idx}
                     onClick={() => setInput(prompt)}
                     className="p-3 text-left border-2 border-purple-200 rounded-lg hover:bg-purple-50 hover:scale-[1.02] active:scale-[0.98] transition-all text-sm text-slate-700"

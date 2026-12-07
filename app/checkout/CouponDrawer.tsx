@@ -147,8 +147,8 @@ export function CouponDrawer() {
       }
 
       setTimeout(() => setIsCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch (error) {
+      console.error('Failed to copy:', error);
     }
   };
 
@@ -157,16 +157,6 @@ export function CouponDrawer() {
     setIsDismissed(true);
     if (variant && typeof window !== 'undefined' && window.mixpanel) {
       window.mixpanel.track('Coupon Drawer Closed', {
-        variant,
-        was_revealed: isRevealed,
-      });
-    }
-  };
-
-  const handleReopen = () => {
-    setIsOpen(true);
-    if (variant && typeof window !== 'undefined' && window.mixpanel) {
-      window.mixpanel.track('Coupon Drawer Reopened', {
         variant,
         was_revealed: isRevealed,
       });
@@ -210,7 +200,7 @@ export function CouponDrawer() {
                 }}
                 transition={{ duration: 3, repeat: Infinity }}
               />
-              <button
+              <button type="button"
                 onClick={handleClose}
                 className="absolute top-3 right-3 text-white/80 hover:text-white transition-colors"
               >
@@ -300,7 +290,7 @@ export function CouponDrawer() {
                   </div>
 
                   <Button
-                    onClick={handleCopy}
+                    onClick={() => void handleCopy()}
                     variant="outline"
                     className={`w-full ${isCopied ? 'bg-green-50 border-green-300' : ''}`}
                   >

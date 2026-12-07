@@ -8,12 +8,9 @@ import Link from "next/link";
 import {
   ShoppingCartIcon,
   StarIcon,
-  ClockIcon,
-  TagIcon,
   ZapIcon,
   FlameIcon,
-  TimerIcon,
-  GiftIcon
+  TimerIcon
 } from "lucide-react";
 
 // Daily deals with flash sale mechanics
@@ -73,7 +70,7 @@ const dailyDeals = [
     description: "Burr grinder for the perfect coffee experience",
     rating: 4.6,
     reviews: 324,
-    timeLeft: 10800, // 3 hours
+    timeLeft: 10_800, // 3 hours
     claimed: 23,
     totalAvailable: 80,
     category: "Kitchen"
@@ -129,7 +126,7 @@ export default function DealsPage() {
       setTimers(prev => {
         const newTimers = { ...prev };
         Object.keys(newTimers).forEach(key => {
-          const id = parseInt(key);
+          const id = Number.parseInt(key);
           if (newTimers[id] > 0) {
             newTimers[id] -= 1;
 
@@ -153,8 +150,8 @@ export default function DealsPage() {
       if (savedCart) {
         try {
           setCart(JSON.parse(savedCart));
-        } catch (e) {
-          console.error('Error loading cart:', e);
+        } catch (error) {
+          console.error('Error loading cart:', error);
         }
       }
     }

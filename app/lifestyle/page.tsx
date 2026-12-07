@@ -13,7 +13,6 @@ import {
   MessageSquareIcon,
   TrendingUpIcon,
   BrainIcon,
-  FilterIcon,
   PlusIcon,
   FlagIcon,
 } from "lucide-react";
@@ -321,7 +320,7 @@ export default function LifestyleLanding() {
     document.title = "theyRead";
 
     // Track session start
-    trackMicrositeSession('theyRead');
+    void trackMicrositeSession('theyRead');
 
     // Track page view
     const trackPageView = async () => {
@@ -329,7 +328,7 @@ export default function LifestyleLanding() {
         const mp = await waitForMixpanel();
         mp.track("Lifestyle Landing Viewed", {
           total_posts: posts.length,
-          tags_count: Array.from(new Set(posts.flatMap(p => p.tags))).length,
+          tags_count: new Set(posts.flatMap(p => p.tags)).size,
           time_of_day: new Date().getHours()
         });
       } catch (error) {
@@ -337,7 +336,7 @@ export default function LifestyleLanding() {
       }
     };
 
-    trackPageView();
+    void trackPageView();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -557,7 +556,7 @@ export default function LifestyleLanding() {
                   <div className="flex gap-4">
                     {/* Vote Section */}
                     <div className="flex flex-col items-center space-y-2 pt-1">
-                      <button
+                      <button type="button"
                         onClick={() => handleUpvote(post.id)}
                         className={`transition-all ${
                           votedPosts.has(post.id)
@@ -573,7 +572,7 @@ export default function LifestyleLanding() {
                       }`}>
                         {(post.upvotes - post.downvotes).toLocaleString()}
                       </span>
-                      <button
+                      <button type="button"
                         onClick={() => handleDownvote(post.id)}
                         className={`transition-all ${
                           votedPosts.has(post.id)
@@ -598,7 +597,7 @@ export default function LifestyleLanding() {
                       <div className="flex items-center space-x-4">
                         <div className="flex flex-wrap gap-2">
                           {post.tags.map((tag) => (
-                            <button
+                            <button type="button"
                               key={tag}
                               onClick={() => {
                                 if (typeof window !== "undefined" && window.mixpanel) {
@@ -612,7 +611,7 @@ export default function LifestyleLanding() {
                             </button>
                           ))}
                         </div>
-                        <button
+                        <button type="button"
                           onClick={() => {
                             if (typeof window !== "undefined" && window.mixpanel) {
                               window.mixpanel.track("Lifestyle Comments Clicked", {

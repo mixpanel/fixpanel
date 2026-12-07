@@ -32,8 +32,8 @@ export default function SubmitPage() {
           setDuration(parsed.duration || "");
           setSymptoms(parsed.symptoms || "");
           console.log('[Wellness]: Loaded saved form data from session');
-        } catch (e) {
-          console.error('Error loading form data from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading form data from sessionStorage:', error);
         }
       }
     }
@@ -78,8 +78,8 @@ export default function SubmitPage() {
     }
 
     // Age validation - RIDICULOUS RESTRICTIONS!
-    const ageNum = parseInt(age);
-    if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+    const ageNum = Number.parseInt(age);
+    if (Number.isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
       errors.push("Age must be between 18 and 100");
     }
 
@@ -107,9 +107,9 @@ export default function SubmitPage() {
       if (typeof window !== "undefined" && window.mixpanel) {
         window.mixpanel.track("Form Validation Failed", {
           error_count: errors.length,
-          errors: errors,
+          errors,
           username_length: username.length,
-          age: age,
+          age,
           duration_format: duration,
           symptoms_length: symptoms.length,
         });
@@ -122,9 +122,9 @@ export default function SubmitPage() {
 
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Wellness Case Submitted", {
-        username: username,
-        age: age,
-        duration: duration,
+        username,
+        age,
+        duration,
         symptoms_length: symptoms.length,
       });
     }

@@ -7,7 +7,8 @@ import { X, Send, Download, Share2, Sparkles, ListVideo, Play } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
-import { searchVideos, getRandomVideos, Video } from "./videoData";
+import type { Video } from "./videoData";
+import { searchVideos, getRandomVideos } from "./videoData";
 
 const experimentId = "me-tube-ai-playlist-maker";
 type Variant = "Control" | "A (greedy bot)" | "B (stingy bot)";
@@ -123,7 +124,9 @@ export function AIPlaylistBuilder() {
     }
 
     // Simulate AI thinking delay
-    await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+    await new Promise(resolve => {
+      setTimeout(resolve, 1500 + Math.random() * 1000);
+    });
 
     // Generate playlist based on personality
     const playlistSize = Math.floor(
@@ -172,7 +175,7 @@ export function AIPlaylistBuilder() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${userPrompt.replace(/[^a-z0-9]/gi, '_')}_playlist.json`;
+    a.download = `${userPrompt.replaceAll(/[^a-z0-9]/gi, '_')}_playlist.json`;
     a.click();
     URL.revokeObjectURL(url);
 
@@ -192,7 +195,7 @@ export function AIPlaylistBuilder() {
     const playlistText = `${userPrompt} - AI Playlist\n\n` +
       playlist.map((v, i) => `${i + 1}. ${v.title} - ${v.channel} (${v.duration})`).join('\n');
 
-    navigator.clipboard.writeText(playlistText);
+    void navigator.clipboard.writeText(playlistText);
 
     // Track export event (KEY SUCCESS METRIC!)
     if (typeof window !== 'undefined' && window.mixpanel) {
@@ -270,7 +273,7 @@ export function AIPlaylistBuilder() {
                     </div>
                     <p className="text-sm text-white/90">{personality.greeting}</p>
                   </div>
-                  <button
+                  <button type="button"
                     onClick={handleClose}
                     className="text-white/80 hover:text-white transition-colors hover:scale-110 active:scale-95"
                   >
@@ -291,12 +294,16 @@ export function AIPlaylistBuilder() {
                       placeholder="e.g., workout videos, relaxing music, cooking tutorials..."
                       value={userPrompt}
                       onChange={(e) => setUserPrompt(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && generatePlaylist()}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          void generatePlaylist();
+                        }
+                      }}
                       className="flex-1"
                       disabled={isGenerating}
                     />
                     <Button
-                      onClick={generatePlaylist}
+                      onClick={() => void generatePlaylist()}
                       disabled={!userPrompt.trim() || isGenerating}
                       className={`bg-gradient-to-r ${personality.bgGradient} text-white hover:opacity-90 active:scale-95 transition-all`}
                     >

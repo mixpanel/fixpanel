@@ -215,7 +215,7 @@ export function SymptomWheelModal(props: SymptomWheelModalProps) {
                           transform: 'rotate(0deg)',
                         }}
                       >
-                        {symptom.length > 12 ? symptom.substring(0, 12) + '...' : symptom}
+                        {symptom.length > 12 ? symptom.slice(0, 12) + '...' : symptom}
                       </div>
                     </div>
                   </div>

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
-import { ThumbsUpIcon, ArrowRightIcon, CheckCircleIcon } from "lucide-react";
+import { ArrowRightIcon, CheckCircleIcon } from "lucide-react";
 
 type MedicalCase = {
   id: number;
@@ -103,7 +103,7 @@ export default function VotePage() {
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Wellness Case Vote", {
         case_id: currentCaseData.id,
-        diagnosis: diagnosis,
+        diagnosis,
         username: currentCaseData.username,
       });
     }
@@ -117,7 +117,7 @@ export default function VotePage() {
                 ...c,
                 votes: {
                   ...c.votes,
-                  [diagnosis]: c.votes[diagnosis as keyof typeof c.votes] + 1
+                  [diagnosis]: c.votes[diagnosis] + 1
                 }
               }
             : c
@@ -209,7 +209,7 @@ export default function VotePage() {
                       const wasVoted = hasVoted && isSelected;
 
                       return (
-                        <button
+                        <button type="button"
                           key={diagnosis}
                           onClick={() => !hasVoted && handleVote(diagnosis)}
                           disabled={hasVoted}
@@ -228,7 +228,7 @@ export default function VotePage() {
                           )}
                           <div className="flex items-center justify-between mb-2 relative z-10">
                             <span className="font-medium text-slate-900 capitalize">
-                              {diagnosis.replace(/([A-Z])/g, " $1").trim()}
+                              {diagnosis.replaceAll(/([A-Z])/g, " $1").trim()}
                             </span>
                             <span className={`text-sm font-bold ${wasVoted ? 'text-green-600' : 'text-slate-500'}`}>
                               {votes} votes
