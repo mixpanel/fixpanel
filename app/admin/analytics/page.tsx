@@ -5,6 +5,15 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BarChartIcon, TrendingUpIcon, TrendingDownIcon, ActivityIcon } from "lucide-react";
 
+const serviceMetrics = [
+  { service: "Slack", dailyActive: 756, weeklyActive: 821, engagement: 92, trend: "up" },
+  { service: "Google Workspace", dailyActive: 834, weeklyActive: 847, engagement: 98, trend: "up" },
+  { service: "Zoom", dailyActive: 623, weeklyActive: 798, engagement: 78, trend: "down" },
+  { service: "Salesforce", dailyActive: 289, weeklyActive: 342, engagement: 84, trend: "up" },
+  { service: "GitHub", dailyActive: 398, weeklyActive: 456, engagement: 87, trend: "up" },
+  { service: "Jira", dailyActive: 534, weeklyActive: 623, engagement: 86, trend: "up" },
+];
+
 export default function AnalyticsPage() {
   useEffect(() => {
     if (typeof window !== "undefined" && window.mixpanel) {
@@ -14,17 +23,7 @@ export default function AnalyticsPage() {
         time_of_day: new Date().getHours()
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const serviceMetrics = [
-    { service: "Slack", dailyActive: 756, weeklyActive: 821, engagement: 92, trend: "up" },
-    { service: "Google Workspace", dailyActive: 834, weeklyActive: 847, engagement: 98, trend: "up" },
-    { service: "Zoom", dailyActive: 623, weeklyActive: 798, engagement: 78, trend: "down" },
-    { service: "Salesforce", dailyActive: 289, weeklyActive: 342, engagement: 84, trend: "up" },
-    { service: "GitHub", dailyActive: 398, weeklyActive: 456, engagement: 87, trend: "up" },
-    { service: "Jira", dailyActive: 534, weeklyActive: 623, engagement: 86, trend: "up" },
-  ];
 
   const departmentStats = [
     { dept: "Engineering", headcount: 156, utilization: 94, topService: "GitHub" },

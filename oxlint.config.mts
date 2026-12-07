@@ -69,7 +69,6 @@ export default defineConfig({
 		'quality/no-unsafe-dictionary-type': 'off',
 		'react/exhaustive-deps': 'warn',
 		'react/button-has-type': 'off',
-		'react/immutability': 'off',
 		'react/purity': 'off',
 		'react/set-state-in-effect': 'off',
 		'typescript/array-type': 'off',
