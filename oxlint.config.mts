@@ -64,6 +64,8 @@ export default defineConfig({
 		// `import * as React` and `import * as XPrimitive` is the shadcn/ui and Radix convention
 		// (25 imports). Rewriting them gains nothing and diverges from generated components.
 		'import/no-namespace': 'off',
+		// Style only: the preset wants Array<T>; the codebase uses T[] throughout (32 sites).
+		'typescript/array-type': 'off',
 
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'no-console': 'off',
@@ -74,7 +76,6 @@ export default defineConfig({
 		'react/button-has-type': 'off',
 		'react/purity': 'off',
 		'react/set-state-in-effect': 'off',
-		'typescript/array-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-floating-promises': 'off',
 		'typescript/no-unsafe-argument': 'off',
