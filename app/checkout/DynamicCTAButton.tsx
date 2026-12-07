@@ -64,14 +64,13 @@ export function DynamicCTAButton() {
         if (value && typeof value === 'object' && 'cta' in value) {
           setConfig(value as CTAConfig);
           // Try to determine variant key for tracking
-          Object.entries(defaultConfigs).forEach(([key, cfg]) => {
-            if (cfg.cta === value.cta) {
-              setVariantKey(key);
-            }
-          });
+          const matchedKey = Object.entries(defaultConfigs).find(([, cfg]) => cfg.cta === value.cta)?.[0];
+          if (matchedKey) {
+            setVariantKey(matchedKey);
+          }
 
           window.mixpanel.track('Dynamic CTA Loaded', {
-            variant: variantKey || 'custom',
+            variant: matchedKey || 'custom',
             cta_text: value.cta,
             color: value.color
           });
