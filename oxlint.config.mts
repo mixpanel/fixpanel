@@ -69,7 +69,6 @@ export default defineConfig({
 		// Console output is a product feature: the demos log Mixpanel calls and print guided
 		// prompts in the browser console (280 calls).
 		'no-console': 'off',
-
 		// Moves component-local helpers (one returns JSX) to module scope. A refactor with no
 		// correctness gain; helpers next to their only caller is the codebase pattern (6 sites).
 		'unicorn/consistent-function-scoping': 'off',
@@ -87,7 +86,11 @@ export default defineConfig({
 		// Micro-optimization. filter().map() over small static demo arrays reads more clearly
 		// than flatMap or iterator helpers (2 sites).
 		'quality/no-array-filter-map': 'off',
-		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
+
+		// The any-safety group (about 650 reports). The root is that the Mixpanel snippet global
+		// (window.mixpanel), its deferred flags Proxy in lib/analytics.ts, and flag payloads are
+		// typed any. Fixing this means typing the SDK surface the demos use: a separate project,
+		// not a lint migration.
 		'quality/no-unsafe-dictionary-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',
