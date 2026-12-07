@@ -395,7 +395,9 @@ export function cleanupEverything(): void {
   try {
     if (window.caches) {
       caches.keys().then((names) => {
-        names.forEach((name) => caches.delete(name));
+        names.forEach((name) => {
+          void caches.delete(name);
+        });
       });
       console.log("[CLEANUP]: ✓ Cache storage cleared");
     }

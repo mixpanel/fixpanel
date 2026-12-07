@@ -74,7 +74,6 @@ export default defineConfig({
 		'typescript/consistent-type-imports': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-floating-promises': 'off',
-		'typescript/no-misused-promises': 'off',
 		'typescript/no-require-imports': 'off',
 		'typescript/no-unnecessary-type-assertion': 'off',
 		'typescript/no-unsafe-argument': 'off',

@@ -479,7 +479,7 @@ export default function VideoWatchPage() {
                     className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm bg-gray-50"
                   />
                   <Button
-                    onClick={handleCopyLink}
+                    onClick={() => void handleCopyLink()}
                     className={`${
                       copyLinkSuccess
                         ? 'bg-green-500 hover:bg-green-600'

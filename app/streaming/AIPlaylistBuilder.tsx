@@ -293,12 +293,16 @@ export function AIPlaylistBuilder() {
                       placeholder="e.g., workout videos, relaxing music, cooking tutorials..."
                       value={userPrompt}
                       onChange={(e) => setUserPrompt(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && generatePlaylist()}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          void generatePlaylist();
+                        }
+                      }}
                       className="flex-1"
                       disabled={isGenerating}
                     />
                     <Button
-                      onClick={generatePlaylist}
+                      onClick={() => void generatePlaylist()}
                       disabled={!userPrompt.trim() || isGenerating}
                       className={`bg-gradient-to-r ${personality.bgGradient} text-white hover:opacity-90 active:scale-95 transition-all`}
                     >

@@ -300,7 +300,7 @@ export function CouponDrawer() {
                   </div>
 
                   <Button
-                    onClick={handleCopy}
+                    onClick={() => void handleCopy()}
                     variant="outline"
                     className={`w-full ${isCopied ? 'bg-green-50 border-green-300' : ''}`}
                   >
