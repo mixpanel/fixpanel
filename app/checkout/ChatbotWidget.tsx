@@ -6,12 +6,6 @@ import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
 import { products } from "./products";
 
-declare global {
-  interface Window {
-    mixpanel: any;
-  }
-}
-
 interface Message {
   id: number;
   text: string;

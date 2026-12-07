@@ -87,10 +87,11 @@ export default defineConfig({
 		// than flatMap or iterator helpers (2 sites).
 		'quality/no-array-filter-map': 'off',
 
-		// The any-safety group (about 650 reports). The root is that the Mixpanel snippet global
-		// (window.mixpanel), its deferred flags Proxy in lib/analytics.ts, and flag payloads are
-		// typed any. Fixing this means typing the SDK surface the demos use: a separate project,
-		// not a lint migration.
+		// The any-safety group. window.mixpanel is now typed (globals.d.ts), which removed about
+		// 300 of the original 650 reports. The remaining ~350 come from: the untyped Proxy and
+		// waiter promises in lib/analytics.ts (the exported `mixpanel` is still any), JSON.parse
+		// of sessionStorage in about 8 pages with no parsers, mock AI results in useState<any>,
+		// and the test helpers. Each needs its own typed parser or redesign: follow-up work.
 		'quality/no-unsafe-dictionary-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',

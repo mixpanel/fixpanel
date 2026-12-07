@@ -234,7 +234,7 @@ These oneoff microsites are automatically copied to the build output during the 
 - Uses strict TypeScript configuration
 - Path aliasing: `@/*` maps to project root
 - Includes type definitions for Mixpanel browser SDK
-- Some Mixpanel integrations use `@ts-ignore` due to type limitations
+- `window.mixpanel` is typed as `AppMixpanel` in `globals.d.ts` (SDK types, with flag values and properties as JSON). No `@ts-ignore` remains.
 
 ## Testing Infrastructure
 - Playwright for browser testing. Two project tiers in `playwright.config.ts`:
