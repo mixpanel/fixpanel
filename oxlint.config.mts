@@ -61,7 +61,6 @@ export default defineConfig({
 		'curly': 'off',
 		'no-console': 'off',
 		'no-unused-vars': 'off',
-		'no-useless-assignment': 'off',
 		'no-var': 'off',
 		'object-shorthand': 'off',
 		'import/consistent-type-specifier-style': 'off',

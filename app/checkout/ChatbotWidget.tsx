@@ -203,7 +203,7 @@ export function ChatbotWidget() {
   };
 
   const generateBotResponse = (userInput: string) => {
-    let response = "";
+    let response: string;
     let recommendedProducts: typeof products | undefined;
 
     // Check for matching triggers
