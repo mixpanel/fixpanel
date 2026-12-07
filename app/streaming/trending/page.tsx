@@ -124,7 +124,7 @@ export default function TrendingPage() {
     // Track subscribe attempt
     if (typeof window !== 'undefined' && window.mixpanel) {
       window.mixpanel.track('Subscribe Attempted', {
-        channel: channel,
+        channel,
         page: 'trending',
         attempt_number: clickCount + 1
       });
@@ -145,7 +145,7 @@ export default function TrendingPage() {
       // Track successful subscription
       if (typeof window !== 'undefined' && window.mixpanel) {
         window.mixpanel.track('Subscribe Success', {
-          channel: channel,
+          channel,
           page: 'trending',
           attempt_number: clickCount + 1
         });
@@ -154,7 +154,7 @@ export default function TrendingPage() {
       // Track failed subscription
       if (typeof window !== 'undefined' && window.mixpanel) {
         window.mixpanel.track('Subscribe Failed', {
-          channel: channel,
+          channel,
           page: 'trending',
           attempt_number: clickCount + 1,
           failure_reason: 'button_malfunction'

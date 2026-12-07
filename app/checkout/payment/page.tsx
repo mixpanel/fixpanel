@@ -184,10 +184,10 @@ export default function CheckoutPage() {
             quantity: item.quantity,
             category: item.category
           })),
-          subtotal: subtotal,
-          discount: discount,
-          shipping: shipping,
-          tax: tax
+          subtotal,
+          discount,
+          shipping,
+          tax
         });
       }
     }, 3000);

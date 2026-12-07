@@ -61,7 +61,6 @@ export default defineConfig({
 		'curly': 'off',
 		'no-console': 'off',
 		'no-unused-vars': 'off',
-		'object-shorthand': 'off',
 		'import/no-namespace': 'off',
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',

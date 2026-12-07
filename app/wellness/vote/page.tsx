@@ -103,7 +103,7 @@ export default function VotePage() {
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Wellness Case Vote", {
         case_id: currentCaseData.id,
-        diagnosis: diagnosis,
+        diagnosis,
         username: currentCaseData.username,
       });
     }

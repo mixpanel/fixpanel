@@ -107,9 +107,9 @@ export default function SubmitPage() {
       if (typeof window !== "undefined" && window.mixpanel) {
         window.mixpanel.track("Form Validation Failed", {
           error_count: errors.length,
-          errors: errors,
+          errors,
           username_length: username.length,
-          age: age,
+          age,
           duration_format: duration,
           symptoms_length: symptoms.length,
         });
@@ -122,9 +122,9 @@ export default function SubmitPage() {
 
     if (typeof window !== "undefined" && window.mixpanel) {
       window.mixpanel.track("Wellness Case Submitted", {
-        username: username,
-        age: age,
-        duration: duration,
+        username,
+        age,
+        duration,
         symptoms_length: symptoms.length,
       });
     }

@@ -221,7 +221,7 @@ test.describe('Mixpanel Tracking Tests', () => {
       return {
         local: localStorage.length,
         session: sessionStorage.length,
-        mixpanelKeys: mixpanelKeys,
+        mixpanelKeys,
         mixpanelExists: typeof window.mixpanel?.get_distinct_id === 'function'
       };
     });

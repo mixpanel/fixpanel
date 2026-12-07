@@ -206,7 +206,7 @@ export default function VideoWatchPage() {
       window.mixpanel.track('Social Share Clicked', {
         video_title: videoTitle,
         channel: channelName,
-        platform: platform
+        platform
       });
     }
 
