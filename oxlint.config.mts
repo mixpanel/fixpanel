@@ -74,7 +74,6 @@ export default defineConfig({
 		'typescript/consistent-type-imports': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-floating-promises': 'off',
-		'typescript/no-require-imports': 'off',
 		'typescript/no-unnecessary-type-assertion': 'off',
 		'typescript/no-unsafe-argument': 'off',
 		'typescript/no-unsafe-assignment': 'off',
@@ -97,6 +96,14 @@ export default defineConfig({
 		'unicorn/prefer-top-level-await': 'off',
 	},
 	overrides: [
+		{
+			// Build scripts are CommonJS (package.json has no "type": "module"), so require() is
+			// the only import form available there.
+			files: ['scripts/**/*.js'],
+			rules: {
+				'typescript/no-require-imports': 'off',
+			},
+		},
 		{
 			// The preset re-enables this for TS files in an override. Baseline: off.
 			files: ['**/*.{ts,tsx,mts,cts}'],
