@@ -84,8 +84,10 @@ export default defineConfig({
 		// These Record<string, T> maps are indexed by runtime strings (flag variants, URL params).
 		// With 'satisfies' every lookup would need a cast, which is weaker than the current type (6 sites).
 		'quality/no-known-value-widening': 'off',
-		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
+		// Micro-optimization. filter().map() over small static demo arrays reads more clearly
+		// than flatMap or iterator helpers (2 sites).
 		'quality/no-array-filter-map': 'off',
+		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
 		'quality/no-unsafe-dictionary-type': 'off',
 		'typescript/no-explicit-any': 'off',
 		'typescript/no-unsafe-argument': 'off',
