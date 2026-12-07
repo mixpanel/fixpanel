@@ -305,7 +305,7 @@ module.exports = generateOneoffsIndex;
 
 // Run if called directly
 if (require.main === module) {
-  generateOneoffsIndex().catch(err => {
+  generateOneoffsIndex().catch((/** @type {unknown} */ err) => {
     console.error(err);
     process.exit(1);
   });
