@@ -77,7 +77,6 @@ export default defineConfig({
 		'react/purity': 'off',
 		'react/set-state-in-effect': 'off',
 		'typescript/no-explicit-any': 'off',
-		'typescript/no-floating-promises': 'off',
 		'typescript/no-unsafe-argument': 'off',
 		'typescript/no-unsafe-assignment': 'off',
 		'typescript/no-unsafe-call': 'off',
@@ -94,13 +93,6 @@ export default defineConfig({
 			rules: {
 				'typescript/no-require-imports': 'off',
 				'unicorn/prefer-top-level-await': 'off',
-			},
-		},
-		{
-			// The preset re-enables this for TS files in an override. Baseline: off.
-			files: ['**/*.{ts,tsx,mts,cts}'],
-			rules: {
-				'typescript/no-floating-promises': 'off',
 			},
 		},
 	],

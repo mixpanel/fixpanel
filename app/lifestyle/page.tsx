@@ -320,7 +320,7 @@ export default function LifestyleLanding() {
     document.title = "theyRead";
 
     // Track session start
-    trackMicrositeSession('theyRead');
+    void trackMicrositeSession('theyRead');
 
     // Track page view
     const trackPageView = async () => {
@@ -336,7 +336,7 @@ export default function LifestyleLanding() {
       }
     };
 
-    trackPageView();
+    void trackPageView();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

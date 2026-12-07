@@ -48,7 +48,7 @@ export default function HomePage() {
     document.title = "iBank";
 
     // Track session start
-    trackMicrositeSession('iBank');
+    void trackMicrositeSession('iBank');
 
     const taglines = [
       "Fix Your Finances with Data-Driven Insights.",

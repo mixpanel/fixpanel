@@ -26,7 +26,7 @@ export default function WellnessLanding() {
     document.title = "ourHeart";
 
     // Track session start
-    trackMicrositeSession('ourHeart');
+    void trackMicrositeSession('ourHeart');
 
     // Fade in the wheel button after page loads
     setTimeout(() => {

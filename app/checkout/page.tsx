@@ -33,7 +33,7 @@ export default function WeBuyHomePage() {
     document.title = "weBuy";
 
     // Track session start
-    trackMicrositeSession('weBuy');
+    void trackMicrositeSession('weBuy');
 
     if (typeof window !== 'undefined') {
       const savedCart = sessionStorage.getItem('theybuy_cart');

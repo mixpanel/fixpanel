@@ -377,7 +377,7 @@ export function cleanupEverything(): void {
   // 5. Clear ALL IndexedDB databases
   try {
     if (window.indexedDB && window.indexedDB.databases) {
-      window.indexedDB.databases().then((databases) => {
+      void window.indexedDB.databases().then((databases) => {
         databases.forEach((db) => {
           if (db.name) window.indexedDB.deleteDatabase(db.name);
         });
@@ -391,7 +391,7 @@ export function cleanupEverything(): void {
   // 6. Clear ALL Cache storage
   try {
     if (window.caches) {
-      caches.keys().then((names) => {
+      void caches.keys().then((names) => {
         names.forEach((name) => {
           void caches.delete(name);
         });
@@ -405,7 +405,7 @@ export function cleanupEverything(): void {
   // 7. Clear Shared storage (experimental API)
   try {
     if (window.sharedStorage) {
-      window.sharedStorage.clear();
+      void window.sharedStorage.clear();
       console.log("[CLEANUP]: ✓ Shared storage cleared");
     }
   } catch {

@@ -195,7 +195,7 @@ export function AIPlaylistBuilder() {
     const playlistText = `${userPrompt} - AI Playlist\n\n` +
       playlist.map((v, i) => `${i + 1}. ${v.title} - ${v.channel} (${v.duration})`).join('\n');
 
-    navigator.clipboard.writeText(playlistText);
+    void navigator.clipboard.writeText(playlistText);
 
     // Track export event (KEY SUCCESS METRIC!)
     if (typeof window !== 'undefined' && window.mixpanel) {

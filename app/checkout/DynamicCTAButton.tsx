@@ -358,7 +358,7 @@ export function DynamicCTAButton() {
                     <div className="text-2xl font-mono font-bold text-gray-900">{modalContent.code}</div>
                     <button type="button"
                       onClick={() => {
-                        navigator.clipboard.writeText(modalContent.code);
+                        void navigator.clipboard.writeText(modalContent.code);
                         if (window.mixpanel) {
                           window.mixpanel.track('Dynamic CTA Code Copied', {
                             variant: variantKey,

@@ -498,7 +498,7 @@ export default function MeTubeHomePage() {
     document.title = "meTube";
 
     // Track session start
-    trackMicrositeSession('meTube');
+    void trackMicrositeSession('meTube');
   }, []);
 
   const filteredVideos = featuredVideos.filter(video => {

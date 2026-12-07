@@ -144,4 +144,7 @@ async function main() {
   await copyDeliverables();
 }
 
-main();
+main().catch((/** @type {unknown} */ error) => {
+  console.error(error);
+  process.exit(1);
+});

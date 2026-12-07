@@ -26,7 +26,7 @@ export default function AdminLanding() {
     document.title = "youAdmin";
 
     // Track session start
-    trackMicrositeSession('youAdmin');
+    void trackMicrositeSession('youAdmin');
   }, []);
 
   return (
