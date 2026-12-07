@@ -195,8 +195,8 @@ export default function VideoWatchPage() {
           channel: channelName
         });
       }
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch (error) {
+      console.error('Failed to copy:', error);
     }
   };
 

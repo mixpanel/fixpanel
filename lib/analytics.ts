@@ -349,16 +349,16 @@ export function cleanupEverything(): void {
   try {
     localStorage.clear();
     console.log("[CLEANUP]: ✓ localStorage cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ localStorage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ localStorage clear failed:", error);
   }
 
   // 3. Clear ALL sessionStorage
   try {
     sessionStorage.clear();
     console.log("[CLEANUP]: ✓ sessionStorage cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ sessionStorage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ sessionStorage clear failed:", error);
   }
 
   // 4. Clear ALL cookies
@@ -374,8 +374,8 @@ export function cleanupEverything(): void {
       document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=" + domain;
     }
     console.log("[CLEANUP]: ✓ Cookies cleared");
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ Cookie clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ Cookie clear failed:", error);
   }
 
   // 5. Clear ALL IndexedDB databases
@@ -388,8 +388,8 @@ export function cleanupEverything(): void {
       });
       console.log("[CLEANUP]: ✓ IndexedDB cleared");
     }
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ IndexedDB clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ IndexedDB clear failed:", error);
   }
 
   // 6. Clear ALL Cache storage
@@ -402,8 +402,8 @@ export function cleanupEverything(): void {
       });
       console.log("[CLEANUP]: ✓ Cache storage cleared");
     }
-  } catch (e) {
-    console.error("[CLEANUP]: ✗ Cache storage clear failed:", e);
+  } catch (error) {
+    console.error("[CLEANUP]: ✗ Cache storage clear failed:", error);
   }
 
   // 7. Clear Shared storage (experimental API)

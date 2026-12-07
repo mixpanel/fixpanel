@@ -81,8 +81,8 @@ export default function CheckoutPage() {
           setShipping(calculatedShipping);
           setTax(calculatedTax);
           setOrderTotal(calculatedTotal);
-        } catch (e) {
-          console.error('Error loading cart from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading cart from sessionStorage:', error);
         }
       }
     }

@@ -40,8 +40,8 @@ export default function WeBuyHomePage() {
       if (savedCart) {
         try {
           setCart(JSON.parse(savedCart));
-        } catch (e) {
-          console.error('Error loading cart from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading cart from sessionStorage:', error);
         }
       }
     }

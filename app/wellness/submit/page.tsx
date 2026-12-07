@@ -32,8 +32,8 @@ export default function SubmitPage() {
           setDuration(parsed.duration || "");
           setSymptoms(parsed.symptoms || "");
           console.log('[Wellness]: Loaded saved form data from session');
-        } catch (e) {
-          console.error('Error loading form data from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading form data from sessionStorage:', error);
         }
       }
     }

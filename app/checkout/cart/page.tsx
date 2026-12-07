@@ -46,8 +46,8 @@ export default function CartPage() {
           }).filter(Boolean);
 
           setCartItems(fullCartItems);
-        } catch (e) {
-          console.error('Error loading cart from sessionStorage:', e);
+        } catch (error) {
+          console.error('Error loading cart from sessionStorage:', error);
         }
       }
     }

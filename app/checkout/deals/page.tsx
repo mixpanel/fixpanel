@@ -153,8 +153,8 @@ export default function DealsPage() {
       if (savedCart) {
         try {
           setCart(JSON.parse(savedCart));
-        } catch (e) {
-          console.error('Error loading cart:', e);
+        } catch (error) {
+          console.error('Error loading cart:', error);
         }
       }
     }
