@@ -42,7 +42,7 @@ This repo is public. Never write a customer name, an internal number, a non-demo
 - `npm run dev` - Start development server (http://localhost:3000)
 - `npm run build` - Build for production (includes copying oneoffs folder to output)
 - `npm start` - Start production server
-- `npm run lint` - Run ESLint
+- `npm run lint` - Run oxlint (type-aware lint plus TypeScript type check, config in `oxlint.config.mts`)
 - `npm run typecheck` - Run TypeScript type checking
 
 ### Testing & Serving Commands
