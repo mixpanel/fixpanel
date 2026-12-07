@@ -174,7 +174,7 @@ export function AIPlaylistBuilder() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${userPrompt.replace(/[^a-z0-9]/gi, '_')}_playlist.json`;
+    a.download = `${userPrompt.replaceAll(/[^a-z0-9]/gi, '_')}_playlist.json`;
     a.click();
     URL.revokeObjectURL(url);
 

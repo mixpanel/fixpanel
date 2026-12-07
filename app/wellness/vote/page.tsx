@@ -228,7 +228,7 @@ export default function VotePage() {
                           )}
                           <div className="flex items-center justify-between mb-2 relative z-10">
                             <span className="font-medium text-slate-900 capitalize">
-                              {diagnosis.replace(/([A-Z])/g, " $1").trim()}
+                              {diagnosis.replaceAll(/([A-Z])/g, " $1").trim()}
                             </span>
                             <span className={`text-sm font-bold ${wasVoted ? 'text-green-600' : 'text-slate-500'}`}>
                               {votes} votes

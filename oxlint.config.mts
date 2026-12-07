@@ -88,7 +88,6 @@ export default defineConfig({
 		'unicorn/prefer-node-protocol': 'off',
 		'unicorn/prefer-number-properties': 'off',
 		'unicorn/prefer-optional-catch-binding': 'off',
-		'unicorn/prefer-string-replace-all': 'off',
 	},
 	overrides: [
 		{
