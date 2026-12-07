@@ -330,7 +330,7 @@ test.describe('Mixpanel Tracking Tests', () => {
       return {
         token: window.mixpanel.config.token,
         api_host: window.mixpanel.config.api_host,
-        has_autocapture: typeof window.mixpanel.config.autocapture !== 'undefined'
+        has_autocapture: window.mixpanel.config.autocapture !== undefined
       };
     });
 

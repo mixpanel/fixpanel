@@ -59,13 +59,13 @@ export async function navigateAndWaitForLoad(page: Page, path: string) {
 
   // Wait for Mixpanel to initialize (optional - don't fail if it doesn't)
   try {
-    await page.waitForFunction(() => typeof window.mixpanel !== 'undefined', { timeout: 10000 });
+    await page.waitForFunction(() => window.mixpanel !== undefined, { timeout: 10000 });
   } catch (error) {
     console.warn('Warning: Mixpanel did not initialize within 10 seconds');
     // Check if there were any errors
     const pageErrors = await page.evaluate(() => {
       return {
-        mixpanelExists: typeof window.mixpanel !== 'undefined',
+        mixpanelExists: window.mixpanel !== undefined,
         errors: (window as any)._pageErrors || []
       };
     });
@@ -218,7 +218,7 @@ export async function getConsoleMessages(page: Page): Promise<string[]> {
  */
 export async function isMixpanelInitialized(page: Page): Promise<boolean> {
   return await page.evaluate(() => {
-    return typeof window.mixpanel !== 'undefined' &&
+    return window.mixpanel !== undefined &&
            typeof window.mixpanel.track === 'function' &&
            typeof window.mixpanel.get_distinct_id === 'function';
   });

@@ -83,7 +83,6 @@ export default defineConfig({
 		'typescript/no-unsafe-type-assertion': 'off',
 		'unicorn/catch-error-name': 'off',
 		'unicorn/consistent-function-scoping': 'off',
-		'unicorn/no-typeof-undefined': 'off',
 		'unicorn/numeric-separators-style': 'off',
 		'unicorn/prefer-node-protocol': 'off',
 		'unicorn/prefer-optional-catch-binding': 'off',

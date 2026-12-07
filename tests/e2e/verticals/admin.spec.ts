@@ -115,7 +115,7 @@ test.describe('youAdmin', () => {
     await page.waitForTimeout(2000);
 
     const hasFlagsAPI = await page.evaluate(() => {
-      return typeof window.mixpanel?.flags !== 'undefined';
+      return window.mixpanel?.flags !== undefined;
     });
 
     console.log('🚩 Flags API:', hasFlagsAPI ? '✅' : '❌');

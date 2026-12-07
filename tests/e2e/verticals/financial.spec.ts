@@ -157,7 +157,7 @@ test.describe('iBank', () => {
 
     // Check if Mixpanel has access to flags API
     const hasFlagsAPI = await page.evaluate(() => {
-      return typeof window.mixpanel?.flags !== 'undefined';
+      return window.mixpanel?.flags !== undefined;
     });
 
     console.log('🚩 Flags API:', hasFlagsAPI ? '✅' : '❌');
