@@ -6,7 +6,6 @@ import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
 import { products } from "./products";
 
-// @ts-ignore
 declare global {
   interface Window {
     mixpanel: any;

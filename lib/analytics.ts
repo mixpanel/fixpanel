@@ -194,7 +194,6 @@ export function initMixpanelOnce() {
 
   mixpanel.init(MIXPANEL_TOKEN, {
     // your existing options ↓
-    //@ts-ignore
     flags: {}, // ! turn on Mixpanel's feature flags
     visual_experiments: true, // ! turn on Mixpanel's visual experiments
 
@@ -267,7 +266,6 @@ export function initMixpanelOnce() {
 
         // The snippet already put the instance on window; keep this explicit
         // so the debugging contract stays obvious.
-        // @ts-ignore
         window.mixpanel = mp;
 
         // Monkey patch track to log to the console
@@ -301,7 +299,6 @@ export function initMixpanelOnce() {
         }
 
         // Expose global RESET function
-        // @ts-ignore
         window.RESET = () => nukePanel();
       }
     },
@@ -408,9 +405,7 @@ export function cleanupEverything(): void {
 
   // 7. Clear Shared storage (experimental API)
   try {
-    // @ts-ignore
     if (window.sharedStorage) {
-      // @ts-ignore
       window.sharedStorage.clear();
       console.log("[CLEANUP]: ✓ Shared storage cleared");
     }
@@ -572,6 +567,5 @@ function documentAllMethods(obj: any, seen = new WeakSet(), indent = "") {
 }
 
 if (typeof window !== "undefined") {
-  // @ts-ignore
   window.documentAllMethods = documentAllMethods;
 }

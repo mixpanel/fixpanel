@@ -21,5 +21,15 @@ declare global {
      * Exposed Mixpanel instance
      */
     mixpanel: any;
+
+    /**
+     * Shared Storage API (experimental, not in lib.dom). Cleared by nukePanel().
+     */
+    sharedStorage?: { clear(): Promise<void> };
+
+    /**
+     * Debug helper installed by lib/analytics.ts
+     */
+    documentAllMethods: (obj: unknown) => void;
   }
 }

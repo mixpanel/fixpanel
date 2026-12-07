@@ -275,8 +275,8 @@ test.describe('Mixpanel Tracking Tests', () => {
     console.log('✅ No third user - clean separation between microsites');
   });
 
-  //@ts-ignore
   test('All microsites track correctly', async ({ page }) => {
+    test.setTimeout(60000);
     const microsites = [
       { path: '/financial', session: 'Session: iBank' },
       { path: '/checkout', session: 'Session: weBuy' },
@@ -318,7 +318,7 @@ test.describe('Mixpanel Tracking Tests', () => {
         await page.waitForTimeout(1000);
       }
     }
-  }, { timeout: 60000 });
+  });
 
   test('Config initialized', async ({ page }) => {
     await page.goto('/financial');

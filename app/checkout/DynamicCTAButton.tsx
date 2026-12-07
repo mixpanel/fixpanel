@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, X, Gift, Zap, Rocket, AlertCircle } from "lucide-react";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
 
-// @ts-ignore
 declare global {
   interface Window {
     mixpanel: any;
