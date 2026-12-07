@@ -5,15 +5,12 @@ import { useRouter } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import {
   PlayIcon,
-  TrendingUpIcon,
   ClockIcon,
   EyeIcon,
   HeartIcon,
   ShareIcon,
-  ThumbsUpIcon,
   FlameIcon
 } from "lucide-react";
 

@@ -8,26 +8,18 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { VideoRecommenderModal } from "./VideoRecommenderModal";
 import { AIPlaylistBuilder } from "./AIPlaylistBuilder";
-import Link from "next/link";
 import {
   PlayIcon,
   SearchIcon,
-  ThumbsUpIcon,
-  ShareIcon,
-  UserPlusIcon,
-  ClockIcon,
-  EyeIcon,
   HomeIcon,
   TrendingUpIcon,
   HistoryIcon,
-  PlaySquareIcon,
-  ListMusicIcon,
   VideoIcon,
   MenuIcon,
   SparklesIcon,
   FlagIcon,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { trackMicrositeSession } from "@/lib/analytics";
 
 // Mock video data - Expanded catalog for better demo
@@ -497,7 +489,7 @@ export default function MeTubeHomePage() {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [likedVideos, setLikedVideos] = useState<Set<number>>(new Set());
+  const [likedVideos] = useState<Set<number>>(new Set());
   const [subscribedChannels, setSubscribedChannels] = useState<Set<string>>(new Set());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [showRecommender, setShowRecommender] = useState(false);
@@ -530,34 +522,6 @@ export default function MeTubeHomePage() {
 
     // Navigate to video player (all videos play the same Rick Roll!)
     router.push('/streaming/watch');
-  };
-
-  const handleLike = (videoId: number) => {
-    const video = featuredVideos.find(v => v.id === videoId);
-    const isLiked = likedVideos.has(videoId);
-
-    if (isLiked) {
-      setLikedVideos(prev => {
-        const newSet = new Set(prev);
-        newSet.delete(videoId);
-        return newSet;
-      });
-    } else {
-      setLikedVideos(prev => {
-        const newSet = new Set(prev);
-        newSet.add(videoId);
-        return newSet;
-      });
-    }
-
-    // Track like action
-    if (typeof window !== 'undefined' && window.mixpanel) {
-      window.mixpanel.track(isLiked ? 'Video Unliked' : 'Video Liked', {
-        video_id: videoId,
-        video_title: video?.title,
-        channel: video?.channel
-      });
-    }
   };
 
   const handleSubscribe = (channel: string) => {

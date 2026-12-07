@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { CreditCardIcon, CheckIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 

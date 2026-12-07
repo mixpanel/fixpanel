@@ -13,7 +13,6 @@ import {
   MessageSquareIcon,
   TrendingUpIcon,
   BrainIcon,
-  FilterIcon,
   PlusIcon,
   FlagIcon,
 } from "lucide-react";

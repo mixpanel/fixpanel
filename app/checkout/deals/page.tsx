@@ -8,12 +8,9 @@ import Link from "next/link";
 import {
   ShoppingCartIcon,
   StarIcon,
-  ClockIcon,
-  TagIcon,
   ZapIcon,
   FlameIcon,
-  TimerIcon,
-  GiftIcon
+  TimerIcon
 } from "lucide-react";
 
 // Daily deals with flash sale mechanics

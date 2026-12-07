@@ -2,10 +2,9 @@
 
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MailIcon, PlusIcon, SettingsIcon, UsersIcon } from "lucide-react";
+import { PlusIcon, SettingsIcon, UsersIcon } from "lucide-react";
 
 const emailAccounts = [
   { user: "Sarah Chen", email: "sarah.chen@company.com", aliases: 2, storage: "12.4 GB", status: "active" },

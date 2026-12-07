@@ -71,7 +71,6 @@ export default defineConfig({
 		'no-console': 'off',
 
 		// Migration baseline: preset rules that fail today. Each is re-evaluated in its own commit.
-		'no-unused-vars': 'off',
 		'quality/no-array-filter-map': 'off',
 		'quality/no-known-value-widening': 'off',
 		'quality/no-unsafe-dictionary-type': 'off',

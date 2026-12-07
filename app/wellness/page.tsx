@@ -11,7 +11,6 @@ import {
   ThumbsUpIcon,
   MessagesSquareIcon,
   BrainIcon,
-  TrendingUpIcon,
   UsersIcon,
   SparklesIcon,
   ActivityIcon,

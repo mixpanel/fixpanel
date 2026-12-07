@@ -11,7 +11,6 @@ import {
   ClockIcon,
   SearchIcon,
   PlayIcon,
-  EyeIcon,
   TrashIcon,
   CalendarIcon,
   FilterIcon,

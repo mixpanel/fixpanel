@@ -163,16 +163,6 @@ export function CouponDrawer() {
     }
   };
 
-  const handleReopen = () => {
-    setIsOpen(true);
-    if (variant && typeof window !== 'undefined' && window.mixpanel) {
-      window.mixpanel.track('Coupon Drawer Reopened', {
-        variant,
-        was_revealed: isRevealed,
-      });
-    }
-  };
-
   const Icon = offer.icon;
 
   return (

@@ -10,12 +10,10 @@ import {
   MessageCircleIcon,
   PhoneIcon,
   MailIcon,
-  ClockIcon,
   HelpCircleIcon,
   SearchIcon,
   ThumbsUpIcon,
   ThumbsDownIcon,
-  StarIcon,
   SendIcon,
   BotIcon,
   UserIcon

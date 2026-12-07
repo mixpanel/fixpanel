@@ -12,7 +12,6 @@ import {
   MailIcon,
   SmartphoneIcon,
   AwardIcon,
-  TrendingUpIcon,
   LockIcon,
   BarChartIcon,
   MessageCircleIcon,

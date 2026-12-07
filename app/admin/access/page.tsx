@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ShieldCheckIcon, CheckCircleIcon, XCircleIcon, ClockIcon, Loader2Icon } from "lucide-react";
+import { ShieldCheckIcon, CheckCircleIcon, XCircleIcon, Loader2Icon } from "lucide-react";
 
 const initialAccessRequests = [
   { id: 1, user: "Alex Martinez", service: "Salesforce", role: "Sales User", status: "pending", requestedAt: "2 hours ago" },

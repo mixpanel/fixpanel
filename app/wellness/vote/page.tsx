@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
-import { ThumbsUpIcon, ArrowRightIcon, CheckCircleIcon } from "lucide-react";
+import { ArrowRightIcon, CheckCircleIcon } from "lucide-react";
 
 type MedicalCase = {
   id: number;

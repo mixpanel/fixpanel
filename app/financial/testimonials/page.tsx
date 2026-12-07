@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import fooImage from "../../images/foo.png";
 import barImage from "../../images/bar.png";
 import bazImage from "../../images/baz.png";
-import heroImage from "../../images/hero.png";
 import themImage from "../../images/them.png";
 
 export default function TestimonialsPage() {

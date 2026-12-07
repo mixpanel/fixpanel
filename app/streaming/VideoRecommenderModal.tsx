@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { initMixpanelOnce, mixpanel } from "@/lib/analytics";
-import { XIcon, FlagIcon, PlayIcon, SparklesIcon, TrendingUpIcon, ClockIcon } from "lucide-react";
+import { XIcon, FlagIcon, PlayIcon, SparklesIcon, ClockIcon } from "lucide-react";
 
 const experimentId = "me-tube-video-recommender";
 type Variant = "A (meme engine)" | "B (demographics)" | "C (control)";

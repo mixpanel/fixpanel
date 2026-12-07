@@ -178,10 +178,6 @@ function getParams() {
   return qsToObj(window.location.search);
 }
 
-// now *inside* your initMixpanel (or wherever) you do:
-const PARAMS = getParams();
-const { user = "" } = PARAMS;
-
 export function initMixpanelOnce() {
   if (initialized) return mixpanel;
 
