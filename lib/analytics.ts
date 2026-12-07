@@ -479,7 +479,7 @@ export function nukePanel(): void {
     z-index: 9999;
     pointer-events: none;
   `;
-  document.body.appendChild(overlay);
+  document.body.append(overlay);
 
   // Trigger fade in
   requestAnimationFrame(() => {

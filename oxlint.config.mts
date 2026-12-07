@@ -85,7 +85,6 @@ export default defineConfig({
 		'unicorn/consistent-function-scoping': 'off',
 		'unicorn/no-typeof-undefined': 'off',
 		'unicorn/numeric-separators-style': 'off',
-		'unicorn/prefer-dom-node-append': 'off',
 		'unicorn/prefer-node-protocol': 'off',
 		'unicorn/prefer-number-properties': 'off',
 		'unicorn/prefer-optional-catch-binding': 'off',
