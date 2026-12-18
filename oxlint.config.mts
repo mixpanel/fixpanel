@@ -14,6 +14,8 @@ export default defineConfig({
 		'out/**',
 		'.next/**',
 		'tmp/**',
+		// Vendored unchanged from AK's ship CLI; the /deploy skill runs it.
+		'scripts/ship.mjs',
 		'plans/**',
 		'tests/test-results/**',
 		'tests/playwright-report/**',

@@ -205,6 +205,7 @@ The build command (`npm run build`) uses Next.js static export and includes a po
   - **`chromium`** (core app) — runs against `npm run dev` on `:3000`. Strict tests in `tests/e2e/` (e.g. `smoke.spec.ts`) asserting Mixpanel tracking behavior.
   - **`oneoffs`** (advisory) — runs `tests/e2e/oneoffs.spec.ts` against a static server (`npx serve ./oneoffs -l 5050`). Permissive: auto-discovers every `oneoffs/*/**.html` and only asserts the page loads with no uncaught JS errors (analytics/network noise ignored). New oneoffs are covered automatically.
 - Commands: `npm run test:app` (core, required gate) · `npm run test:oneoffs` (advisory) · `npm run test:smoke` · `npm run typecheck` · `npm run lint`.
+- `node scripts/ship.mjs watch <pr> --merge` follows a PR through checks, merge and the Pages deploy and prints one JSON line; `/deploy` runs it.
 
 ## CI & Branch Protection
 - CI: `.github/workflows/nextjs.yml` runs on every PR/push: jobs `verify` (lint), `build` (Next.js build + `typecheck` — typecheck runs here because it needs the build-generated `next-env.d.ts` for asset module types), `test-app` (`test:smoke`), and `test-oneoffs`. `deploy` runs only on push to `main`. `.github/workflows/guard.yml` runs `guard` on every PR (`.github/scripts/guard.sh`, taken from the base branch).

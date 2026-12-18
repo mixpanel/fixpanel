@@ -2,12 +2,11 @@
 name: deploy
 description: >-
   FixPanel's "ship it" pipeline: move work onto a branch, push to origin
-  (mixpanel/fixpanel), open a PR, wait for the required CI checks, squash-merge,
-  wait for the GitHub Pages deploy, delete the branch, and return local to main
-  updated. Use this WHENEVER the user says "ship it", "/deploy", "ship this", "land
+  (mixpanel/fixpanel), open a PR, then scripts/ship.mjs waits for the required
+  CI checks, squash-merges, waits for the GitHub Pages deploy, deletes the branch,
+  and returns local main updated. Use this WHENEVER the user says "ship it", "/deploy", "ship this", "land
   it", or asks to get finished work merged and deployed in this repo — even if they
-  don't spell out each step. Drives the whole flow with `git` + `gh` and stops
-  loudly if a required check or the deploy fails.
+  don't spell out each step. Stops loudly if a required check or the deploy fails.
 ---
 
 # Deploy (FixPanel)
@@ -21,13 +20,13 @@ a change and wants it live at https://mixpanel.github.io/fixpanel/.
 This skill is tuned to **this repo's shape**. The facts it relies on:
 
 - Remote `origin` = `mixpanel/fixpanel`; default branch = `main`.
-- `main` is branch-protected: **no direct pushes (admins included)**, strict
-  required status checks **`verify`, `build`, `test-app`**, 0 required approvals
-  (so you squash-merge your own PR), force-push/delete off.
-- CI is `.github/workflows/nextjs.yml`. On a PR it runs `verify` (lint), `build`
-  (Next.js build + typecheck), `test-app` (core smoke), and `test-oneoffs`
-  (**advisory** — may be red without blocking). On push to `main` the same workflow
-  also runs the `deploy` job → GitHub Pages.
+- `main` is governed by the `main-checks` and `main-review` rulesets (AGENTS.md,
+  "CI & Branch Protection"): no direct pushes, squash only, branch must be up to
+  date, required checks **`build`, `verify`, `test-app`, `guard`**, 0 required
+  approvals, but a code-owner review for any CODEOWNERS path.
+- CI is `.github/workflows/nextjs.yml` (`verify`, `build`, `test-app`, and
+  **advisory** `test-oneoffs`) plus `guard.yml` (`guard`). On push to `main` the
+  same workflow also runs the `deploy` job → GitHub Pages.
 - Most changes are a new/edited **oneoff** under `oneoffs/`, but the flow is the same
   for app changes.
 
@@ -79,65 +78,38 @@ gh pr create --fill --base main
 Write a real title/body when `--fill` is thin; follow any PR-body rules from your
 instructions.
 
-## Step 4 — wait for CI (required checks green)
+## Step 4 — follow the PR with ship
 
-```bash
-gh pr checks <pr> --watch --interval 20
-```
-
-- Required `verify` / `build` / `test-app` all pass → continue.
-- A **required** check fails → **stop**. Surface the failing job and a log snippet
-  (`gh run view <run-id> --log-failed`). Fixing it is new work, not shipping.
-- `test-oneoffs` is **advisory** — if it's the only thing red, mention it but don't
-  let it block the merge.
-
-## Step 5 — squash-merge
-
-```bash
-gh pr merge <pr> --squash --delete-branch
-```
-
-- Merge is blocked as **behind main** (strict checks)? Update and re-wait for checks:
-  ```bash
-  gh pr update-branch <pr>
-  ```
-- `--delete-branch` refused on a **fork** branch you don't own → expected; merge
-  without it and clean up locally in Step 7.
-
-## Step 6 — wait for the GitHub Pages deploy
-
-The squash lands a commit on `main`, triggering the workflow with its `deploy` job.
-Watch the run for the **merge commit** (not an older one):
-
-```bash
-MERGE_SHA=$(gh pr view <pr> --json mergeCommit --jq .mergeCommit.oid)
-gh run list --branch main --limit 5 --json databaseId,headSha,status \
-  --jq ".[] | select(.headSha==\"$MERGE_SHA\") | .databaseId"
-gh run watch <run-id> --exit-status
-```
-
-Deploy fails → **stop and report**: the change is merged but **not live**, which the
-user must know.
-
-## Step 7 — delete the branch (only after a green deploy)
-
-- Same-repo branch: gone if `--delete-branch` worked; else `git push origin --delete <branch>`.
-- Fork branch you don't own: can't delete (`permission denied`) — say so; the fork owner can.
-
-## Step 8 — back to main, updated
+Back on main first, then run `scripts/ship.mjs` (needs Node and `gh`) in the
+background (Bash tool `run_in_background`) and read only the final JSON line:
 
 ```bash
 git checkout main
-git pull origin main
-git branch -D <branch>   # local cleanup if it still exists
+node scripts/ship.mjs watch <pr> --merge squash --checks build,verify,test-app,guard --after-merge nextjs.yml --sync .
 ```
+
+`--checks` gates on the required checks only, so advisory `test-oneoffs` (and
+CodeQL) cannot block, and `--after-merge` waits for the Pages workflow only.
+ship merges the commit CI verified, deletes the remote
+branch, waits for the `deploy` run on the merge commit, then fast-forwards local
+`main`.
+
+| Result | What to do |
+|---|---|
+| `shipped` | `git branch -D <branch>`. Go to Finish. |
+| `checks_failed` | **Stop.** Surface the failing job and its `log_tail`. Fixing it is new work, not shipping. |
+| `deploy_failed` | **Stop and report**: the change is merged but **not live**, which the user must know. Give `log_tail`. |
+| `blocked`, branch **behind main** | `gh pr update-branch <pr>`, then run `watch` again. |
+| `blocked`, code-owner review | The PR touches a CODEOWNERS path: tell the user it waits for an owner's review. |
+| `branch_deleted: false` on a **fork** branch | Expected: you can't delete a fork branch you don't own. Say so; the fork owner can. |
+| `timeout` / `rate_limited` | Report the `stage` (or `reset`) and the PR URL. |
 
 ## Finish
 
 Tight summary: PR number + link, required checks passed, deploy succeeded with the
 live URL (and the specific path for a new oneoff, e.g. https://mixpanel.github.io/fixpanel/<name>/),
 local back on `main` at latest. Call out anything left undone (e.g. an undeletable
-fork branch, an advisory `test-oneoffs` failure).
+fork branch, an advisory `test-oneoffs` failure from `gh pr checks <pr>`).
 
 ## Stop conditions
 
