@@ -46,13 +46,10 @@ This repo is public. Never write a customer name, an internal number, a non-demo
 - `npm run typecheck` - Run TypeScript type checking
 
 ### Testing & Serving Commands
-- `npm run sanity` - Serve development build locally from ./dev/
-- `npm run sanity:prod` - Serve production build locally from ./out/
 - `npm run oneoffs` - Serve oneoffs directory standalone
 - `npm run prune` - Clean the output directory
 - `npm run test` - Run all Playwright browser tests
 - `npm run test:smoke` - Run smoke tests only
-- `npm run test:ui` - Run tests in interactive UI mode
 
 ### Build Process
 The build command (`npm run build`) uses Next.js static export and includes a post-build step (`postbuild` script) that automatically copies all oneoff microsites from `./oneoffs/` to `./out/` for deployment alongside the main app. The script excludes build artifacts like `node_modules/`, `package.json`, and `package-lock.json`. `copy-oneoffs.js` also copies `./deliverables/` (including subdirectories, e.g. `deliverables/gartner/` and its images) to `out/`. Pages serves the uploaded artifact directly (no Jekyll), so subfolders/images/fonts ship as-is.
@@ -96,45 +93,32 @@ The build command (`npm run build`) uses Next.js static export and includes a po
 - Global `window.mixpanel` and `window.RESET()` function exposed for debugging
 - Dynamic user identification via URL parameters (`?user=`)
 
-**Feature Flag Architecture**: The `components/Modal.tsx` demonstrates feature flagging:
-- Fetches experiment variant via `mixpanel.flags.get_variant_value()`
+**Feature Flag Architecture**: `app/financial/FlagsModal.tsx` demonstrates feature flagging:
+- Fetches the `exp_customerStory` variant via `mixpanel.flags.get_variant_value()`
 - Displays different modal content based on flag value
 - Supports 4 variants: "sarah story (A)", "marco portfolio (B)", "priya debt (C)", "no story (D)"
 
 ### Directory Structure
-- `app/` - Next.js app router with microsite structure:
+- `app/` - Next.js app router with microsite structure: one folder per vertical (routes under Available Demo Verticals), plus:
   - `page.tsx` - Main landing page with vertical selection
-  - `financial/` - iBank financial services demo (fully implemented)
-  - `wellness/` - ourHeart healthcare & wellness demo (fully implemented)
-    - `chat/` - Medical consultation chat interface
-    - `vote/` - Symptom voting feature
-    - `submit/` - Case submission flow
-    - `case/` - Case details view
-    - `results/` - Test results display
-  - `checkout/` - weBuy ecommerce demo
-  - `streaming/` - meTube media & streaming demo
-  - `admin/` - youAdmin SaaS B2B demo
-  - `lifestyle/` - theyRead subscription B2C demo 
+  - `wellness/chat/` - Medical consultation chat interface
+  - `wellness/vote/` - Symptom voting feature
+  - `wellness/submit/` - Case submission flow
 - `components/` - Reusable React components, including shadcn/ui components
 - `lib/` - Utility functions, primarily Mixpanel setup and class merging utilities
 - `public/` - Static assets
-- `oneoffs/` - Standalone one-off demo microsites (copied to build output during postbuild):
-  - `payments/` - PayFlow payment demo (vanilla HTML/CSS/JS)
-  - `dev/` - Developer demo microsite
-  - `hud/` - HUD demo microsite
-  - `metube/` - MeTube YouTube-like demo (Note: separate from meTube lifestyle vertical)
+- `oneoffs/` - Standalone one-off demo microsites, one folder each (copied to build output during postbuild). `ls oneoffs/` lists them; the listing at `oneoffs/index.html` is auto-generated at build.
+  - `metube/` - MeTube YouTube-like demo (Note: separate from the meTube streaming vertical)
   - `mixstake/` - iGaming casino & sportsbook demo (`index.html` = demo site, `admin.html` = browser-SDK event generator + demo-URL builder)
-  - (and others: `allchat/`, `dunkin/`, `feature-flags-console/`, `mixtape/`) — the listing at `oneoffs/index.html` is auto-generated at build, so this list may lag
 - `scripts/` - Build and automation scripts:
   - `copy-oneoffs.js` - Postbuild script that copies oneoffs to output
   - `generate-oneoffs-index.js` - Generates `oneoffs/index.html` by scanning subdirectories (run during postbuild)
 - `out/` - Production build output directory (includes Next.js build + oneoffs)
-- `dev/` - Development assets for local testing
 
 ### Component Patterns
 - Uses shadcn/ui component library with Radix UI primitives
 - Tailwind CSS for styling with custom color palette
-- Framer Motion for animations (v11.3.30)
+- Framer Motion for animations
 - Lucide React for icons
 - Components follow the pattern of importing from `@/components/ui/`
 - TypeScript with strict configuration and path aliasing
@@ -159,23 +143,9 @@ The build command (`npm run build`) uses Next.js static export and includes a po
 
 ### Multiple Demo Modes
 
-**Core FixPanel Microsites** (Next.js-based):
-- **Main Landing Page** (`/`) - Industry vertical selection with animated cards
-- **Financial Services - iBank** (`/financial/*`) - Complete banking and finance demo with multiple user journeys
-- **Healthcare & Wellness - ourHeart** (`/wellness/*`) - Medical consultation platform with symptom wheel, chat, and case management
-- **Ecommerce - weBuy** (`/checkout/*`) - Product discovery and checkout demo
-- **Media & Streaming - meTube** (`/streaming/*`) - Content platform and reading demo
-- **SaaS B2B - youAdmin** (`/admin/*`) - Business tools and admin platform demo
-- **Subscription B2C - theyRead** (`/lifestyle/*`) - Consumer video subscription app demo
+**Core FixPanel Microsites** (Next.js-based): the landing page (`/`, industry vertical selection with animated cards) and the six verticals under Available Demo Verticals.
 
-**Oneoff Microsites** (standalone HTML/CSS/JS demos in `./oneoffs/`):
-- **PayFlow** (`/payments/`) - Payment flow with friction analysis demo
-- **Dev Demo** (`/dev/`) - Developer-focused demo microsite
-- **HUD Demo** (`/hud/`) - HUD interface demo
-- **MeTube** (`/metube/`) - YouTube-like video platform demo (Note: separate from meTube lifestyle vertical)
-- **MixStake** (`/mixstake/`) - iGaming casino & sportsbook demo (iGaming events, UTM attribution, experiments). `index.html` is the demo site; `admin.html` fires batches of events from the browser SDK and builds variant/UTM demo URLs.
-
-These oneoff microsites are automatically copied to the build output during the postbuild step and deployed alongside the main app.
+**Oneoff Microsites** (standalone HTML/CSS/JS demos in `./oneoffs/`, listed under Directory Structure): these oneoff microsites are automatically copied to the build output during the postbuild step and deployed alongside the main app.
 
 **Oneoff convention** (follow this when adding one):
 - Self-contained, **client-side only** — vanilla HTML/CSS/JS, no build step, no server. Entry point is `index.html`; extra pages (e.g. `admin.html`) are allowed.
@@ -222,13 +192,7 @@ These oneoff microsites are automatically copied to the build output during the 
 - Mixpanel project: https://mixpanel.com/project/3276012/view/3782804/app/events
 - Internal docs: https://www.notion.so/mxpnl/Fixpanel-1ece0ba9256280b9b10ad1ad09b80bca
 
-**Vertical-Specific Mixpanel Views**:
-- weBuy (Ecommerce): https://mixpanel.com/report/3276012/view/4354009
-- iBank (Financial): https://mixpanel.com/report/3276012/view/4354010
-- meTube (Media): https://mixpanel.com/report/3276012/view/4354011
-- youAdmin (SaaS): https://mixpanel.com/report/3276012/view/4354012
-- ourHeart (Healthcare): https://mixpanel.com/report/3276012/view/4354013
-- theyRead (Social): https://mixpanel.com/report/3276012/view/4354015
+**Vertical-Specific Mixpanel Views**: listed under Mixpanel Demo Configuration.
 
 ## TypeScript Configuration
 - Uses strict TypeScript configuration
@@ -243,17 +207,18 @@ These oneoff microsites are automatically copied to the build output during the 
 - Commands: `npm run test:app` (core, required gate) · `npm run test:oneoffs` (advisory) · `npm run test:smoke` · `npm run typecheck` · `npm run lint`.
 
 ## CI & Branch Protection
-- CI: `.github/workflows/nextjs.yml` runs on every PR/push: jobs `verify` (lint), `build` (Next.js build + `typecheck` — typecheck runs here because it needs the build-generated `next-env.d.ts` for asset module types), `test-app` (`test:smoke`), and `test-oneoffs`. `deploy` runs only on push to `main`.
-- `main` is protected (`enforce_admins: true` — **no one pushes directly, incl. admins**). All work lands via PR.
-- Required status checks (block merge): **`verify`, `build`, `test-app`**. `test-oneoffs` is **advisory** (runs but does not block) — intentionally permissive so a contributor's own oneoff can't block their merge.
-- 0 required approvals → contributors **squash-merge their own PRs**.
-- When changing CI job names or adding required checks, keep the branch-protection `contexts` list in sync (set via `gh api repos/mixpanel/fixpanel/branches/main/protection`).
+- CI: `.github/workflows/nextjs.yml` runs on every PR/push: jobs `verify` (lint), `build` (Next.js build + `typecheck` — typecheck runs here because it needs the build-generated `next-env.d.ts` for asset module types), `test-app` (`test:smoke`), and `test-oneoffs`. `deploy` runs only on push to `main`. `.github/workflows/guard.yml` runs `guard` on every PR (`.github/scripts/guard.sh`, taken from the base branch).
+- `main` is governed by two repository rulesets, not classic branch protection. Read them with `gh api repos/mixpanel/fixpanel/rulesets`.
+- **`main-checks`**: no direct push, no force push, no deletion. All work lands via a PR, squash merge only, linear history. Required status checks (block merge, branch must be up to date): **`build`, `verify`, `test-app`, `guard`**. `test-oneoffs` is **advisory** (runs but does not block) — intentionally permissive so a contributor's own oneoff can't block their merge. 0 required approvals.
+- **`main-review`**: code-owner review is required. `.github/CODEOWNERS` lists the owned paths (shared tracking, build, nav, `.github/`, `.claude/`, `prompts/`, `scripts/`, every `AGENTS.md` and `CLAUDE.md`). A PR that touches none of them can be squash-merged by anyone with write access on green checks.
+- When you rename a CI job or add a required check, update the `main-checks` ruleset's required checks to match.
 
 ## Dependencies Overview
-- **Core**: Next.js 14.2.7, React 18, TypeScript 5
+Versions live in `package.json`.
+- **Core**: Next.js, React, TypeScript
 - **UI**: Radix UI components, shadcn/ui, Tailwind CSS
-- **Analytics**: Mixpanel Browser SDK 2.71.0
-- **Animation**: Framer Motion 11.3.30
+- **Analytics**: Mixpanel Browser SDK
+- **Animation**: Framer Motion
 - **Icons**: Lucide React
-- **Testing**: Playwright 1.40+
+- **Testing**: Playwright
 - **Utilities**: clsx, tailwind-merge, class-variance-authority
