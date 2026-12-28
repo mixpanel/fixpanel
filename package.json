@@ -20,6 +20,7 @@
 		"test:app": "playwright test --project=chromium",
 		"test:oneoffs": "playwright test --project=oneoffs",
 		"test:smoke": "playwright test smoke.spec.ts --project=chromium",
+		"test:repo": "node --test tests/deploy-paths.test.mjs && node scripts/check-memory-cap.mjs",
 		"test:headed": "playwright test --headed",
 		"test:install": "playwright install"
 	},

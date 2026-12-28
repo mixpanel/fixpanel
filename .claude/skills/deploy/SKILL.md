@@ -27,6 +27,10 @@ This skill is tuned to **this repo's shape**. The facts it relies on:
 - CI is `.github/workflows/nextjs.yml` (`verify`, `build`, `test-app`, and
   **advisory** `test-oneoffs`) plus `guard.yml` (`guard`). On push to `main` the
   same workflow also runs the `deploy` job → GitHub Pages.
+- **A docs-only merge starts no `nextjs.yml` run.** That is a success: nothing is live to check. The `paths` list
+  on the push in `nextjs.yml` names the docs. It does not retry a deploy that failed before it: use
+  `gh run rerun <run id> --failed` for that. `gh workflow run nextjs.yml` builds but does not deploy, because the
+  `deploy` job runs only on a push.
 - Most changes are a new/edited **oneoff** under `oneoffs/`, but the flow is the same
   for app changes.
 
@@ -56,6 +60,10 @@ Never commit to `main` (it's protected and you'd be blocked anyway).
 - Commit with clear messages, splitting into logical commits where natural. End each
   commit message plainly. Add no Claude attribution of any kind (no co-author trailer, no
   footer) to commits or PR bodies.
+
+- Before the PR: remove finished tasks from `TODO.md`. AK made a decision, or you learned something git does not
+  show: add it to `MEMORY.md` with the reason. If not, add nothing.
+- Run `/verify`. Its build rewrites `oneoffs/index.html`: follow the note there, so that the tree is clean.
 
 ## Step 2 — push
 
@@ -88,6 +96,10 @@ git checkout main
 node scripts/ship.mjs watch <pr> --merge squash --checks build,verify,test-app,guard --after-merge nextjs.yml --sync .
 ```
 
+**Docs-only PR** (every file in `gh pr diff <pr> --name-only` is on the docs list): use `--after-merge none`
+instead. `nextjs.yml` would wait for a run that never starts, and time out. `auto` would wait for CodeQL, which also
+runs on `main`. After the merge, `gh run list --workflow nextjs.yml --commit <merge_sha>` must print no run.
+
 `--checks` gates on the required checks only, so advisory `test-oneoffs` (and
 CodeQL) cannot block, and `--after-merge` waits for the Pages workflow only.
 ship merges the commit CI verified, deletes the remote
@@ -106,10 +118,12 @@ branch, waits for the `deploy` run on the merge commit, then fast-forwards local
 
 ## Finish
 
-Tight summary: PR number + link, required checks passed, deploy succeeded with the
+Tight summary: PR number + link, required checks passed, deploy succeeded (or "no deploy, docs only") with the
 live URL (and the specific path for a new oneoff, e.g. https://mixpanel.github.io/fixpanel/<name>/),
 local back on `main` at latest. Call out anything left undone (e.g. an undeletable
 fork branch, an advisory `test-oneoffs` failure from `gh pr checks <pr>`).
+
+Move a finished plan to `plans/completed/` (local only, not in git).
 
 ## Stop conditions
 

@@ -50,6 +50,7 @@ This repo is public. Never write a customer name, an internal number, a non-demo
 - `npm run prune` - Clean the output directory
 - `npm run test` - Run all Playwright browser tests
 - `npm run test:smoke` - Run smoke tests only
+- `npm run test:repo` - Check the docs-only deploy filter and the `MEMORY.md` cap (Node 22 or later)
 
 ### Build Process
 The build command (`npm run build`) uses Next.js static export and includes a post-build step (`postbuild` script) that automatically copies all oneoff microsites from `./oneoffs/` to `./out/` for deployment alongside the main app. The script excludes build artifacts like `node_modules/`, `package.json`, and `package-lock.json`. `copy-oneoffs.js` also copies `./deliverables/` (including subdirectories, e.g. `deliverables/gartner/` and its images) to `out/`. Pages serves the uploaded artifact directly (no Jekyll), so subfolders/images/fonts ship as-is.
@@ -208,7 +209,8 @@ The build command (`npm run build`) uses Next.js static export and includes a po
 - `node scripts/ship.mjs watch <pr> --merge` follows a PR through checks, merge and the Pages deploy and prints one JSON line; `/deploy` runs it.
 
 ## CI & Branch Protection
-- CI: `.github/workflows/nextjs.yml` runs on every PR/push: jobs `verify` (lint), `build` (Next.js build + `typecheck` — typecheck runs here because it needs the build-generated `next-env.d.ts` for asset module types), `test-app` (`test:smoke`), and `test-oneoffs`. `deploy` runs only on push to `main`. `.github/workflows/guard.yml` runs `guard` on every PR (`.github/scripts/guard.sh`, taken from the base branch).
+- CI: `.github/workflows/nextjs.yml` runs on every PR, and on every push to `main` that is not docs-only: jobs `verify` (lint, then `test:repo`), `build` (Next.js build + `typecheck` — typecheck runs here because it needs the build-generated `next-env.d.ts` for asset module types), `test-app` (`test:smoke`), and `test-oneoffs`. `deploy` runs only on push to `main`. `.github/workflows/guard.yml` runs `guard` on every PR (`.github/scripts/guard.sh`, taken from the base branch).
+- **A docs-only merge does not deploy.** The `paths` list on the push in `nextjs.yml` leaves out root `*.md`, `docs/`, `plans/`, `memory-archive/`, `.claude/`, `.agents/` and `.ak-repo-setup.json`. The build reads none of them. `oneoffs/*/README.md` is published, so it deploys. `tests/deploy-paths.test.mjs` guards the list. Never put a path filter on `pull_request`.
 - `main` is governed by two repository rulesets, not classic branch protection. Read them with `gh api repos/mixpanel/fixpanel/rulesets`.
 - **`main-checks`**: no direct push, no force push, no deletion. All work lands via a PR, squash merge only, linear history. Required status checks (block merge, branch must be up to date): **`build`, `verify`, `test-app`, `guard`**. `test-oneoffs` is **advisory** (runs but does not block) — intentionally permissive so a contributor's own oneoff can't block their merge. 0 required approvals.
 - **`main-review`**: code-owner review is required. `.github/CODEOWNERS` lists the owned paths (shared tracking, build, nav, `.github/`, `.claude/`, `prompts/`, `scripts/`, every `AGENTS.md` and `CLAUDE.md`). A PR that touches none of them can be squash-merged by anyone with write access on green checks.
@@ -223,3 +225,50 @@ Versions live in `package.json`.
 - **Icons**: Lucide React
 - **Testing**: Playwright
 - **Utilities**: clsx, tailwind-merge, class-variance-authority
+
+<!-- ak-repo-setup:plans v3 -->
+## Plans
+
+Specs, plans, research notes and working context go in `plans/`, not in root files or an ad-hoc `docs/` folder. One file
+(`<yyyy-mm-dd>-<desc>.md`) or one folder per effort. Move it whole when its state changes.
+
+- `plans/active/`: work in progress.
+- `plans/completed/`: shipped.
+- `plans/abandoned/`: stopped. Add one line at the top: the date and why.
+- `plans/` is local only (gitignored).
+<!-- /ak-repo-setup:plans -->
+
+<!-- ak-repo-setup:todo v3 -->
+## TODO
+
+[TODO.md](TODO.md) holds small tasks for later: each fits in one session and needs no plan. Newest first, one
+`## <task> (<priority>; noted <yyyy-mm-dd>)` section each. Remove a task when it ships. A task that needs a spec
+becomes a plan in `plans/active/`.
+<!-- /ak-repo-setup:todo -->
+
+<!-- ak-repo-setup:memory v3 -->
+## Memory
+
+[MEMORY.md](MEMORY.md) says why this repo is the way it is. Git says what changed. Never write the same thing in both.
+
+- **Add** a decision and its reason (who made it, what was rejected), or something learned that the code does not show (a
+  measured fact, an outside limit, a dead end). Never secrets or customer data.
+- **Never add** what shipped, files changed, versions, PR lists or test counts. Most commits need no entry.
+- **Read it** before you change behavior a past decision set. Never `@`-import it.
+- **A reversed decision**: add a new entry that says what it replaces. Move the old one to the archive.
+- **It archives itself** at 5,000 words: move whole entries word for word, oldest first, into
+  `memory-archive/YYYY-MM.md`, and never edit them there. Look there for early choices. Run `node scripts/check-memory-cap.mjs`
+  before each commit.
+<!-- /ak-repo-setup:memory -->
+
+<!-- ak-repo-setup:guardrails v3 -->
+## Guardrails
+
+- No AI attribution in any commit, tag, PR, issue or release: no Co-Authored-By trailer for an AI tool, no
+  "Generated with" footer. `.claude/hooks/block-ai-attribution.sh` blocks it, and `.claude/settings.json` turns
+  Claude Code's attribution off.
+- oxlint lints each JS or TS file an agent writes (`.claude/hooks/oxlint-on-edit.sh`). Fix what it reports.
+  Repo rules and overrides go in `oxlint.config.mts`; ak-repo-setup never rewrites that file.
+- The hook files in `.claude/hooks/` come from ak-repo-setup. Do not edit them here. Change them in ak-repo-setup,
+  then run its apply in this repo.
+<!-- /ak-repo-setup:guardrails -->

@@ -155,7 +155,7 @@ through a pull request.
 
 | Check          | What it runs                            | Blocks merge? |
 | -------------- | --------------------------------------- | ------------- |
-| `verify`       | `npm run lint`                          | ✅ yes        |
+| `verify`       | `npm run lint` + `npm run test:repo`    | ✅ yes        |
 | `build`        | `npm run build` (+ `npm run typecheck`) | ✅ yes        |
 | `test-app`     | `npm run test:smoke` (core app)         | ✅ yes        |
 | `test-oneoffs` | `npm run test:oneoffs` (oneoff loads)   | ⚠️ advisory   |
