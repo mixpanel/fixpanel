@@ -35,7 +35,8 @@ npm run build && npm run typecheck
 ```
 
 In this order: the build writes `next-env.d.ts`, which the typecheck needs. The build also rewrites
-`oneoffs/index.html`. Do not run the build and the dev server at the same time: both write `.next/`.
+the tracked `oneoffs/index.html`. If you had no edits of your own in it, restore it: `git checkout -- oneoffs/index.html`.
+CI makes it again for the site. Do not run the build and the dev server at the same time: both write `.next/`.
 
 ## 4. Browser tests
 

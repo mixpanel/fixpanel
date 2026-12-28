@@ -53,5 +53,5 @@ Show the findings as a numbered list. Make only the fixes AK picks. Each fix fol
 
 ## 5. Record the run
 
-Start the commit message with `self-improve run`, then the window, the findings count and the fixes made. The next
+Start the commit message and the PR title with `self-improve run` (a squash merge can use either), then the window, the findings count and the fixes made. The next
 run finds it there. Add a `MEMORY.md` entry only for a decision AK made in the run, with the reason.

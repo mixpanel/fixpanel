@@ -28,8 +28,9 @@ This skill is tuned to **this repo's shape**. The facts it relies on:
   **advisory** `test-oneoffs`) plus `guard.yml` (`guard`). On push to `main` the
   same workflow also runs the `deploy` job → GitHub Pages.
 - **A docs-only merge starts no `nextjs.yml` run.** That is a success: nothing is live to check. The `paths` list
-  on the push in `nextjs.yml` names the docs. It does not retry a deploy that failed before it: run that one
-  again by hand.
+  on the push in `nextjs.yml` names the docs. It does not retry a deploy that failed before it: use
+  `gh run rerun <run id> --failed` for that. `gh workflow run nextjs.yml` builds but does not deploy, because the
+  `deploy` job runs only on a push.
 - Most changes are a new/edited **oneoff** under `oneoffs/`, but the flow is the same
   for app changes.
 
@@ -62,7 +63,7 @@ Never commit to `main` (it's protected and you'd be blocked anyway).
 
 - Before the PR: remove finished tasks from `TODO.md`. AK made a decision, or you learned something git does not
   show: add it to `MEMORY.md` with the reason. If not, add nothing.
-- Run `/verify`.
+- Run `/verify`. Its build rewrites `oneoffs/index.html`: follow the note there, so that the tree is clean.
 
 ## Step 2 — push
 
@@ -117,7 +118,7 @@ branch, waits for the `deploy` run on the merge commit, then fast-forwards local
 
 ## Finish
 
-Tight summary: PR number + link, required checks passed, deploy succeeded with the
+Tight summary: PR number + link, required checks passed, deploy succeeded (or "no deploy, docs only") with the
 live URL (and the specific path for a new oneoff, e.g. https://mixpanel.github.io/fixpanel/<name>/),
 local back on `main` at latest. Call out anything left undone (e.g. an undeletable
 fork branch, an advisory `test-oneoffs` failure from `gh pr checks <pr>`).

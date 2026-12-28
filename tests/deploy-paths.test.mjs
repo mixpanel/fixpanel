@@ -68,8 +68,12 @@ void test('every file the build reads or publishes deploys, Markdown included', 
 	const tracked = execFileSync('git', ['ls-files', '-z', ...folders], { cwd: root, encoding: 'utf8' });
 	const built = tracked.split('\0').filter(Boolean);
 	assert.ok(built.includes('oneoffs/mixtape/README.md'), 'the sample of published Markdown is gone: name another');
-	const config = ['package.json', 'package-lock.json', 'next.config.js', 'tailwind.config.ts', 'tsconfig.json', WORKFLOW];
-	for (const file of [...built, ...config, 'oneoffs/new/docs/a.md', 'deliverables/new.md']) {
+	// Every root file that is not a doc: configs, .npmrc, type files.
+	const atRoot = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+		.split('\0')
+		.filter((file) => file && !file.includes('/') && !file.endsWith('.md') && file !== '.ak-repo-setup.json');
+	assert.ok(atRoot.includes('postcss.config.mjs'));
+	for (const file of [...built, ...atRoot, WORKFLOW, 'oneoffs/new/docs/a.md', 'deliverables/new.md']) {
 		assert.equal(deploys(file), true, file);
 	}
 });
