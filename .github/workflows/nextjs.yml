@@ -8,6 +8,18 @@ on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
+    # A push that changes only docs starts no deploy. The build reads none of these files, and none reach ./out.
+    # Root only: oneoffs/*/README.md is published. tests/deploy-paths.test.mjs guards this list.
+    # Never filter pull_request: a required check that a path filter skips never reports.
+    paths:
+      - '**'
+      - '!*.md'
+      - '!docs/**'
+      - '!plans/**'
+      - '!memory-archive/**'
+      - '!.claude/**'
+      - '!.agents/**'
+      - '!.ak-repo-setup.json'
 
   # Runs on pull requests targeting the default branch
   pull_request:
@@ -89,7 +101,7 @@ jobs:
         with:
           path: ./out
 
-  # Lint (required gate). oxlint also type-checks (options.typeCheck in oxlint.config.mts).
+  # Lint and repo checks (required gate). oxlint also type-checks (options.typeCheck in oxlint.config.mts).
   # assets.d.ts supplies asset module types, so this job does not need a build first.
   verify:
     runs-on: ubuntu-latest
@@ -106,6 +118,8 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Repo checks (docs-only deploy filter, memory cap)
+        run: npm run test:repo
 
   # Core FixPanel app smoke tests (required gate)
   test-app:
